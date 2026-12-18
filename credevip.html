@@ -18,6 +18,8 @@
       --purple-main: #9333ea;
       --purple-bright: #c084fc;
       --purple-glow: rgba(147, 51, 234, 0.35);
+      --vip-gold: #f59e0b;
+      --vip-bright: #fde68a;
       --text-white: #ffffff;
       --text-silver: #cbd5e1;
       --text-muted: #71717a;
@@ -71,6 +73,11 @@
       50% { box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.14); }
     }
 
+    @keyframes vipGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); }
+      50% { box-shadow: 0 0 12px rgba(245, 158, 11, 0.25); }
+    }
+
     @keyframes expandSection {
       from { opacity: 0; transform: translateY(-4px); }
       to { opacity: 1; transform: translateY(0); }
@@ -88,7 +95,7 @@
     }
 
     .sticky-inner {
-      max-width: 1260px;
+      max-width: 1280px;
       margin: 0 auto;
       padding: 12px 16px;
       display: grid;
@@ -186,7 +193,7 @@
     .app-shell {
       position: relative;
       z-index: 1;
-      max-width: 1260px;
+      max-width: 1280px;
       margin: 0 auto;
       padding: 16px 16px 64px;
     }
@@ -194,7 +201,7 @@
     /* Stats compactos */
     .stats-grid {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(5, minmax(0, 1fr));
       gap: 10px;
       margin-bottom: 16px;
     }
@@ -230,6 +237,7 @@
     }
 
     .stat-value.purple { color: var(--purple-bright); }
+    .stat-value.gold { color: var(--vip-bright); }
     .stat-value.ok { color: var(--ok); }
 
     /* Panel */
@@ -315,7 +323,7 @@
       position: absolute;
       top: calc(100% + 6px);
       right: 0;
-      min-width: 185px;
+      min-width: 190px;
       background: #111118;
       border: 1px solid var(--border-purple);
       border-radius: 13px;
@@ -367,7 +375,7 @@
     table.vip-table {
       width: 100%;
       border-collapse: collapse;
-      min-width: 1020px;
+      min-width: 1040px;
       font-size: 12.5px;
     }
 
@@ -395,6 +403,28 @@
 
     table.vip-table tr:last-child td { border-bottom: none; }
     table.vip-table tbody tr:hover { background: rgba(147, 51, 234, 0.06); }
+
+    .name-line {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 700;
+    }
+
+    .vip-crown-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px;
+      font-weight: 700;
+      color: var(--vip-bright);
+      background: rgba(245, 158, 11, 0.16);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      animation: vipGlow 2.8s ease-in-out infinite;
+    }
 
     .mono { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; }
 
@@ -527,6 +557,11 @@
 
     .btn-icon:hover { color: var(--text-white); border-color: var(--border-purple); transform: translateY(-1px); }
     .btn-icon:active { transform: scale(0.93); }
+    .btn-icon.vip-active {
+      color: var(--vip-bright);
+      border-color: rgba(245, 158, 11, 0.55);
+      background: rgba(245, 158, 11, 0.16);
+    }
     .btn-icon.ok:hover { color: #6ee7b7; border-color: rgba(16, 185, 129, 0.45); background: rgba(16, 185, 129, 0.14); }
     .btn-icon.danger:hover { color: #fca5a5; border-color: rgba(239, 68, 68, 0.45); background: rgba(239, 68, 68, 0.12); }
 
@@ -632,6 +667,12 @@
       cursor: pointer;
     }
 
+    .check-row.vip-row {
+      border-color: rgba(245, 158, 11, 0.38);
+      background: rgba(245, 158, 11, 0.06);
+    }
+    .check-row.vip-row input[type="checkbox"] { accent-color: var(--vip-gold); }
+
     .cobro-section {
       margin-top: 12px;
       background: #0a0a0f;
@@ -699,6 +740,10 @@
     }
     .toast.show { opacity: 1; transform: translateY(0); }
 
+    @media (max-width: 1100px) {
+      .stats-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
     @media (max-width: 960px) {
       .sticky-inner { grid-template-columns: 1fr; justify-items: center; }
       .topbar-right { justify-content: center; }
@@ -743,8 +788,12 @@
         <span class="stat-value" id="statLeads">0</span>
       </div>
       <div class="stat-card">
-        <span class="stat-label">Clientes (Pagados)</span>
+        <span class="stat-label">Clientes</span>
         <span class="stat-value purple" id="statClients">0</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">VIP</span>
+        <span class="stat-value gold" id="statVip">0</span>
       </div>
       <div class="stat-card">
         <span class="stat-label">Capital Prestado</span>
@@ -783,6 +832,7 @@
               <button type="button" class="filter-option" data-filter="lead">Solo lead</button>
               <button type="button" class="filter-option" data-filter="pending">Por cobrar</button>
               <button type="button" class="filter-option" data-filter="paid">Pagados</button>
+              <button type="button" class="filter-option" data-filter="vip">Solo VIP</button>
             </div>
           </div>
         </div>
@@ -882,6 +932,14 @@
           </div>
         </div>
 
+        <div class="check-row vip-row">
+          <label for="loanVip">
+            <input type="checkbox" id="loanVip">
+            <span>Corona VIP (habilitado para montos mayores)</span>
+          </label>
+          <span class="mono" style="color:var(--vip-bright);">VIP</span>
+        </div>
+
         <div class="check-row">
           <label for="loanPagado">
             <input type="checkbox" id="loanPagado">
@@ -967,9 +1025,11 @@
       all: 'Todos',
       lead: 'Solo lead',
       pending: 'Por cobrar',
-      paid: 'Pagados'
+      paid: 'Pagados',
+      vip: 'Solo VIP'
     };
 
+    const ICON_CROWN = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"><path d="M3 18h18l-2-11-5 5-2-7-2 7-5-5-2 11z"/><line x1="3" y1="21" x2="21" y2="21"/></svg>`;
     const ICON_COPY = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`;
     const ICON_CARD = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>`;
     const ICON_WSP = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>`;
@@ -1079,6 +1139,8 @@
         dni: document.getElementById('dni').value.replace(/\D+/g, ''),
         alias: document.getElementById('alias').value.trim() || '-',
         trabajo: document.getElementById('trabajo').value.trim() || '-',
+        vip: false,
+        vipFecha: null,
         creditoHabilitado: false,
         credito: null,
         creadoIso: nowIso,
@@ -1104,6 +1166,7 @@
     const loanModal = document.getElementById('loanModal');
     const loanMonto = document.getElementById('loanMonto');
     const loanDevolucion = document.getElementById('loanDevolucion');
+    const loanVip = document.getElementById('loanVip');
     const loanPagado = document.getElementById('loanPagado');
     const cobroSection = document.getElementById('cobroSection');
     const problemaDetalle = document.getElementById('problemaDetalle');
@@ -1142,6 +1205,7 @@
       document.getElementById('loanClientLabel').textContent = `${item.nombreApellido} · DNI ${item.dni}`;
       loanMonto.value = item.credito?.monto ?? '';
       loanDevolucion.value = item.credito?.devolucion ?? '';
+      loanVip.checked = Boolean(item.vip);
       loanPagado.checked = Boolean(item.credito?.pagado);
       const tipo = item.credito?.cobroTipo || 'facil';
       document.querySelectorAll('input[name="cobroTipo"]').forEach((r) => {
@@ -1163,12 +1227,14 @@
       const monto = parseFloat(loanMonto.value) || 0;
       const devolucion = parseFloat(loanDevolucion.value) || 0;
       const ganancia = devolucion - monto;
+      const vip = loanVip.checked;
       const pagado = loanPagado.checked;
       const cobroTipo = document.querySelector('input[name="cobroTipo"]:checked')?.value || 'facil';
       const note = problemaDetalle.value.trim();
       const nowIso = new Date().toISOString();
 
       const pagadoFecha = pagado ? (prev?.credito?.pagadoFecha || nowIso) : null;
+      const vipFecha = vip ? (prev?.vipFecha || nowIso) : null;
 
       try {
         const ref = doc(
@@ -1181,6 +1247,8 @@
           selectedLeadId
         );
         await updateDoc(ref, {
+          vip,
+          vipFecha,
           creditoHabilitado: true,
           credito: {
             monto,
@@ -1201,6 +1269,31 @@
         showToast('No se pudo guardar el crédito');
       }
     });
+
+    window.toggleVipStatus = async (id) => {
+      const item = allItems.find((x) => x.id === id);
+      if (!item) return;
+      const nextVip = !item.vip;
+      const nowIso = new Date().toISOString();
+      try {
+        await updateDoc(doc(
+          db,
+          "carpetacout",
+          "configuracion_general",
+          "usuariosprestamistas",
+          prestamistaId,
+          "credevip",
+          id
+        ), {
+          vip: nextVip,
+          vipFecha: nextVip ? nowIso : null
+        });
+        showToast(nextVip ? 'Corona VIP asignada' : 'Corona VIP removida');
+      } catch (err) {
+        console.error(err);
+        showToast('Error al actualizar VIP');
+      }
+    };
 
     window.togglePaidStatus = async (id) => {
       const item = allItems.find((x) => x.id === id);
@@ -1266,20 +1359,24 @@
       const dayItems = allItems.filter((x) => x.fechaTrabajo === day);
       const enabledItems = dayItems.filter((x) => x.creditoHabilitado && x.credito);
       const paidClients = enabledItems.filter((x) => x.credito.pagado);
+      const vipCount = dayItems.filter((x) => Boolean(x.vip)).length;
       const capital = enabledItems.reduce((acc, x) => acc + (Number(x.credito.monto) || 0), 0);
       const profit = enabledItems.reduce((acc, x) => acc + (Number(x.credito.ganancia) || 0), 0);
 
       document.getElementById('statLeads').textContent = dayItems.length;
       document.getElementById('statClients').textContent = paidClients.length;
+      document.getElementById('statVip').textContent = vipCount;
       document.getElementById('statCapital').textContent = fmtMoney(capital);
       document.getElementById('statProfit').textContent = fmtMoney(profit);
 
       const filtered = dayItems.filter((x) => {
         const isEnabled = Boolean(x.creditoHabilitado && x.credito);
         const isPaid = Boolean(isEnabled && x.credito.pagado);
+        const isVip = Boolean(x.vip);
         if (currentFilter === 'lead' && isEnabled) return false;
         if (currentFilter === 'pending' && (!isEnabled || isPaid)) return false;
         if (currentFilter === 'paid' && !isPaid) return false;
+        if (currentFilter === 'vip' && !isVip) return false;
         if (!query) return true;
         return [x.nombreApellido, x.dni, x.alias, x.trabajo, x.whatsapp]
           .some((v) => String(v || '').toLowerCase().includes(query));
@@ -1298,11 +1395,13 @@
       tbody.innerHTML = filtered.map((x, idx) => {
         const cleanWsp = String(x.whatsapp || '').replace(/\D/g, '');
         const wspHref = cleanWsp ? `https://wa.me/${cleanWsp}` : '#';
+        const isVip = Boolean(x.vip);
         const isEnabled = Boolean(x.creditoHabilitado && x.credito);
         const isPaid = Boolean(isEnabled && x.credito.pagado);
         const cobroTipo = isEnabled ? x.credito.cobroTipo : null;
 
         const badge = getStatusBadge(isEnabled, isPaid, cobroTipo);
+        const vipChip = isVip ? `<span class="vip-crown-chip">${ICON_CROWN} VIP</span>` : '';
 
         const creditCell = isEnabled
           ? `<div class="credit-chip">
@@ -1318,7 +1417,7 @@
         return `
           <tr class="row-anim" style="animation-delay:${Math.min(idx * 30, 240)}ms">
             <td>
-              <div style="font-weight:700;">${x.nombreApellido}</div>
+              <div class="name-line"><span>${x.nombreApellido}</span>${vipChip}</div>
               <div style="font-size:11.5px; color:var(--text-muted);">${x.trabajo || '-'}</div>
             </td>
             <td>
@@ -1350,6 +1449,7 @@
             </td>
             <td style="text-align:right;">
               <div class="row-actions">
+                <button type="button" class="btn-icon ${isVip ? 'vip-active' : ''}" onclick="toggleVipStatus('${x.id}')" title="${isVip ? 'Quitar VIP' : 'Dar VIP'}">${ICON_CROWN}</button>
                 <button type="button" class="btn-loan" onclick="openLoanModal('${x.id}')">${ICON_CARD} ${isEnabled ? 'Editar' : 'Prestar'}</button>
                 ${isEnabled ? `<button type="button" class="btn-icon ok" onclick="togglePaidStatus('${x.id}')" title="Alternar Cliente / Por cobrar">${ICON_CHECK}</button>` : ''}
                 <a class="btn-icon" href="${wspHref}" target="_blank" rel="noopener" title="WhatsApp">${ICON_WSP}</a>
@@ -1363,11 +1463,13 @@
       mobile.innerHTML = filtered.map((x, idx) => {
         const cleanWsp = String(x.whatsapp || '').replace(/\D/g, '');
         const wspHref = cleanWsp ? `https://wa.me/${cleanWsp}` : '#';
+        const isVip = Boolean(x.vip);
         const isEnabled = Boolean(x.creditoHabilitado && x.credito);
         const isPaid = Boolean(isEnabled && x.credito.pagado);
         const cobroTipo = isEnabled ? x.credito.cobroTipo : null;
 
         const badge = getStatusBadge(isEnabled, isPaid, cobroTipo);
+        const vipChip = isVip ? `<span class="vip-crown-chip">${ICON_CROWN} VIP</span>` : '';
 
         const creditBlock = isEnabled
           ? `<div class="credit-chip">
@@ -1382,7 +1484,7 @@
           <article class="m-card" style="animation-delay:${Math.min(idx * 35, 240)}ms">
             <div class="m-top">
               <div>
-                <div style="font-weight:800; font-size:14px;">${x.nombreApellido}</div>
+                <div class="name-line" style="font-size:14px;"><span>${x.nombreApellido}</span>${vipChip}</div>
                 <div style="font-size:11.5px; color:var(--text-muted);">${x.trabajo || '-'}</div>
               </div>
               ${badge}
@@ -1398,6 +1500,7 @@
             </div>
             ${creditBlock}
             <div class="row-actions" style="justify-content:space-between;">
+              <button type="button" class="btn-icon ${isVip ? 'vip-active' : ''}" onclick="toggleVipStatus('${x.id}')" title="${isVip ? 'Quitar VIP' : 'Dar VIP'}">${ICON_CROWN}</button>
               <button type="button" class="btn-loan" style="flex:1;" onclick="openLoanModal('${x.id}')">${ICON_CARD} ${isEnabled ? 'Editar Crédito' : 'Brindar Préstamo'}</button>
               ${isEnabled ? `<button type="button" class="btn-icon ok" onclick="togglePaidStatus('${x.id}')">${ICON_CHECK}</button>` : ''}
               <a class="btn-icon" href="${wspHref}" target="_blank" rel="noopener">${ICON_WSP}</a>
