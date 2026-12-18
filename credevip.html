@@ -11,10 +11,10 @@
   <style>
     :root {
       --bg-black: #050507;
-      --bg-card: rgba(16, 16, 22, 0.9);
-      --bg-elevated: #14141c;
+      --bg-card: rgba(16, 16, 22, 0.92);
+      --bg-elevated: #14141d;
       --border-gray: rgba(255, 255, 255, 0.1);
-      --border-purple: rgba(168, 85, 247, 0.42);
+      --border-purple: rgba(168, 85, 247, 0.44);
       --purple-main: #9333ea;
       --purple-bright: #c084fc;
       --purple-glow: rgba(147, 51, 234, 0.35);
@@ -22,6 +22,7 @@
       --text-silver: #cbd5e1;
       --text-muted: #71717a;
       --ok: #10b981;
+      --warn: #f59e0b;
     }
 
     * {
@@ -48,28 +49,26 @@
       pointer-events: none;
     }
 
-    .app-shell {
-      position: relative;
-      z-index: 1;
-      max-width: 1220px;
-      margin: 0 auto;
-      padding: 20px 16px 64px;
+    /* Header fijo */
+    .sticky-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(8, 8, 12, 0.88);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border-gray);
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.65);
     }
 
-    /* Topbar */
-    .topbar {
+    .sticky-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 12px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 12px;
       flex-wrap: wrap;
-      background: var(--bg-card);
-      backdrop-filter: blur(16px);
-      border: 1px solid var(--border-gray);
-      border-radius: 18px;
-      padding: 14px 22px;
-      margin-bottom: 20px;
-      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.65);
     }
 
     .brand-logo {
@@ -79,9 +78,9 @@
     }
 
     .brand-logo svg {
-      height: 40px;
+      height: 36px;
       width: auto;
-      filter: drop-shadow(0 0 16px var(--purple-glow));
+      filter: drop-shadow(0 0 14px var(--purple-glow));
     }
 
     .topbar-right {
@@ -97,8 +96,8 @@
       gap: 8px;
       background: var(--bg-elevated);
       border: 1px solid var(--border-purple);
-      border-radius: 12px;
-      padding: 5px 10px;
+      border-radius: 11px;
+      padding: 4px 10px;
     }
 
     .workday-box label {
@@ -110,11 +109,11 @@
     }
 
     .input {
-      height: 42px;
+      height: 40px;
       background: #0a0a0e;
       border: 1px solid var(--border-gray);
-      border-radius: 12px;
-      padding: 0 13px;
+      border-radius: 11px;
+      padding: 0 12px;
       color: var(--text-white);
       font-size: 13px;
       outline: none;
@@ -127,66 +126,78 @@
     }
 
     .btn-primary {
-      height: 42px;
-      padding: 0 18px;
+      height: 38px;
+      padding: 0 16px;
       border: none;
-      border-radius: 12px;
+      border-radius: 11px;
       background: linear-gradient(135deg, #7e22ce, #a855f7);
       color: var(--text-white);
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      box-shadow: 0 10px 25px var(--purple-glow);
+      gap: 7px;
+      box-shadow: 0 8px 22px var(--purple-glow);
       transition: transform 0.15s ease, filter 0.2s ease;
     }
 
     .btn-primary:hover { filter: brightness(1.08); transform: translateY(-1px); }
     .btn-primary:disabled { opacity: 0.55; cursor: not-allowed; }
 
-    /* Stats */
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 16px 16px 64px;
+    }
+
+    /* Stats compactos */
     .stats-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 12px;
-      margin-bottom: 20px;
+      gap: 10px;
+      margin-bottom: 16px;
     }
 
     .stat-card {
       background: var(--bg-card);
       border: 1px solid var(--border-gray);
-      border-radius: 16px;
-      padding: 15px 16px;
-      backdrop-filter: blur(12px);
+      border-radius: 13px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
     }
 
     .stat-label {
-      font-size: 11px;
+      font-size: 10.5px;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.06em;
       color: var(--text-muted);
       font-weight: 700;
-      margin-bottom: 6px;
+      white-space: nowrap;
     }
 
     .stat-value {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 20px;
+      font-size: 15px;
       font-weight: 700;
       color: var(--text-white);
+      white-space: nowrap;
     }
 
     .stat-value.purple { color: var(--purple-bright); }
     .stat-value.ok { color: var(--ok); }
 
-    /* Panel Lista */
+    /* Panel */
     .panel {
       background: var(--bg-card);
       border: 1px solid var(--border-gray);
-      border-radius: 20px;
-      padding: 20px;
+      border-radius: 18px;
+      padding: 18px;
       backdrop-filter: blur(14px);
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
     }
@@ -197,22 +208,13 @@
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 12px;
-      margin-bottom: 16px;
-      padding-bottom: 14px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
       border-bottom: 1px solid var(--border-gray);
     }
 
-    .panel-title {
-      font-size: 16px;
-      font-weight: 800;
-      letter-spacing: -0.01em;
-    }
-
-    .panel-sub {
-      font-size: 12px;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
+    .panel-title { font-size: 15px; font-weight: 800; }
+    .panel-sub { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
 
     .toolbar-controls {
       display: flex;
@@ -221,11 +223,7 @@
       align-items: center;
     }
 
-    .filter-pills {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
+    .filter-pills { display: flex; gap: 6px; flex-wrap: wrap; }
 
     .pill-btn {
       background: rgba(255, 255, 255, 0.04);
@@ -233,7 +231,7 @@
       color: var(--text-silver);
       font-size: 12px;
       font-weight: 600;
-      padding: 8px 13px;
+      padding: 7px 12px;
       border-radius: 10px;
       cursor: pointer;
       transition: all 0.2s;
@@ -245,7 +243,7 @@
       color: var(--text-white);
     }
 
-    /* Tabla profesional en PC */
+    /* Tabla */
     .table-wrap {
       width: 100%;
       overflow-x: auto;
@@ -257,23 +255,23 @@
     table.vip-table {
       width: 100%;
       border-collapse: collapse;
-      min-width: 880px;
-      font-size: 13px;
+      min-width: 980px;
+      font-size: 12.5px;
     }
 
     table.vip-table th {
       text-align: left;
-      font-size: 11px;
+      font-size: 10.5px;
       text-transform: uppercase;
       letter-spacing: 0.07em;
       color: var(--text-muted);
       background: rgba(255, 255, 255, 0.025);
-      padding: 12px 14px;
+      padding: 11px 13px;
       border-bottom: 1px solid var(--border-gray);
     }
 
     table.vip-table td {
-      padding: 13px 14px;
+      padding: 12px 13px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.05);
       vertical-align: middle;
     }
@@ -281,13 +279,42 @@
     table.vip-table tr:last-child td { border-bottom: none; }
     table.vip-table tbody tr:hover { background: rgba(147, 51, 234, 0.06); }
 
-    .mono { font-family: 'JetBrains Mono', monospace; font-size: 12px; }
+    .mono { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; }
+
+    .copy-cell {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      color: var(--text-silver);
+    }
+
+    .btn-copy {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 1px solid var(--border-gray);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-muted);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.18s;
+    }
+
+    .btn-copy:hover {
+      color: var(--purple-bright);
+      border-color: var(--border-purple);
+      background: rgba(147, 51, 234, 0.14);
+    }
 
     .badge {
       font-family: 'JetBrains Mono', monospace;
       font-size: 10px;
       font-weight: 700;
-      padding: 4px 9px;
+      padding: 3px 8px;
       border-radius: 999px;
       white-space: nowrap;
       display: inline-block;
@@ -299,7 +326,13 @@
       border: 1px solid rgba(148, 163, 184, 0.25);
     }
 
-    .badge.enabled {
+    .badge.pending {
+      background: rgba(245, 158, 11, 0.14);
+      color: #fcd34d;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+    }
+
+    .badge.paid {
       background: rgba(16, 185, 129, 0.15);
       color: #6ee7b7;
       border: 1px solid rgba(16, 185, 129, 0.35);
@@ -311,7 +344,7 @@
       gap: 2px;
       font-family: 'JetBrains Mono', monospace;
       font-size: 11px;
-      background: rgba(147, 51, 234, 0.11);
+      background: rgba(147, 51, 234, 0.1);
       border: 1px solid var(--border-purple);
       border-radius: 9px;
       padding: 6px 9px;
@@ -319,20 +352,25 @@
 
     .credit-chip .gain { color: var(--ok); font-weight: 700; }
 
-    .row-actions {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+    .time-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      color: var(--text-muted);
     }
 
+    .row-actions { display: inline-flex; align-items: center; gap: 6px; }
+
     .btn-loan {
-      height: 34px;
-      padding: 0 11px;
-      border-radius: 9px;
+      height: 32px;
+      padding: 0 10px;
+      border-radius: 8px;
       border: 1px solid var(--border-purple);
       background: rgba(147, 51, 234, 0.2);
       color: var(--text-white);
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
@@ -345,9 +383,9 @@
     .btn-loan:hover { background: var(--purple-main); }
 
     .btn-icon {
-      width: 34px;
-      height: 34px;
-      border-radius: 9px;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
       border: 1px solid var(--border-gray);
       background: rgba(255, 255, 255, 0.04);
       color: var(--text-silver);
@@ -360,15 +398,11 @@
     }
 
     .btn-icon:hover { color: var(--text-white); border-color: var(--border-purple); }
-    .btn-icon.danger:hover {
-      color: #fca5a5;
-      border-color: rgba(239, 68, 68, 0.45);
-      background: rgba(239, 68, 68, 0.12);
-    }
+    .btn-icon.ok:hover { color: #6ee7b7; border-color: rgba(16, 185, 129, 0.45); background: rgba(16, 185, 129, 0.14); }
+    .btn-icon.danger:hover { color: #fca5a5; border-color: rgba(239, 68, 68, 0.45); background: rgba(239, 68, 68, 0.12); }
 
-    /* Tarjetas móviles */
+    /* Móvil */
     .mobile-cards { display: none; flex-direction: column; gap: 12px; }
-
     .m-card {
       background: #0b0b11;
       border: 1px solid var(--border-gray);
@@ -378,23 +412,20 @@
       flex-direction: column;
       gap: 10px;
     }
-
     .m-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
     .m-meta {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px 10px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
-      color: var(--text-silver);
+      grid-template-columns: 1fr;
+      gap: 7px;
       background: rgba(255,255,255,0.025);
       padding: 10px;
       border-radius: 10px;
     }
+    .m-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 
     .empty-box {
       text-align: center;
-      padding: 40px 18px;
+      padding: 36px 18px;
       color: var(--text-muted);
       border: 1px dashed var(--border-gray);
       border-radius: 14px;
@@ -407,13 +438,12 @@
       inset: 0;
       background: rgba(0, 0, 0, 0.84);
       backdrop-filter: blur(10px);
-      z-index: 50;
+      z-index: 60;
       display: none;
       align-items: center;
       justify-content: center;
       padding: 16px;
     }
-
     .modal-backdrop.open { display: flex; }
 
     .modal-card {
@@ -435,22 +465,39 @@
       border-bottom: 1px solid var(--border-gray);
     }
 
-    .form-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     .field { display: flex; flex-direction: column; gap: 5px; }
     .field.full { grid-column: 1 / -1; }
     .field label { font-size: 12px; font-weight: 600; color: var(--text-silver); }
 
-    .modal-actions {
+    .check-row {
+      margin-top: 12px;
       display: flex;
-      justify-content: flex-end;
-      gap: 10px;
-      margin-top: 18px;
+      align-items: center;
+      justify-content: space-between;
+      background: #0a0a0f;
+      border: 1px solid var(--border-gray);
+      border-radius: 12px;
+      padding: 12px 14px;
     }
+
+    .check-row label {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .check-row input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--ok);
+      cursor: pointer;
+    }
+
+    .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; }
 
     .calc-preview {
       margin-top: 14px;
@@ -472,13 +519,13 @@
       position: fixed;
       bottom: 20px;
       right: 20px;
-      z-index: 90;
+      z-index: 95;
       background: #14121d;
       border: 1px solid var(--purple-bright);
       color: var(--text-white);
-      padding: 12px 16px;
+      padding: 11px 16px;
       border-radius: 12px;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
       box-shadow: 0 14px 35px rgba(0, 0, 0, 0.7);
       opacity: 0;
@@ -486,10 +533,9 @@
       transition: all 0.25s ease;
       pointer-events: none;
     }
-
     .toast.show { opacity: 1; transform: translateY(0); }
 
-    @media (max-width: 900px) {
+    @media (max-width: 960px) {
       .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .table-wrap { display: none; }
       .mobile-cards { display: flex; }
@@ -497,33 +543,29 @@
 
     @media (max-width: 560px) {
       .form-grid { grid-template-columns: 1fr; }
-      .topbar { padding: 12px 14px; }
     }
   </style>
 </head>
 <body>
   <canvas id="particlesCanvas"></canvas>
 
-  <div class="app-shell">
-    <header class="topbar">
+  <header class="sticky-header">
+    <div class="sticky-inner">
       <div class="brand-logo" aria-label="Credevip">
-        <svg viewBox="0 0 265 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Logo arquitectónico VIP sin ícono de billete -->
+        <svg viewBox="0 0 265 54" fill="none" xmlns="http://www.w3.org/2000/svg">
           <defs>
-            <linearGradient id="vipMoneyGrad" x1="0" y1="0" x2="265" y2="56" gradientUnits="userSpaceOnUse">
+            <linearGradient id="vipVaultGrad" x1="0" y1="0" x2="265" y2="54" gradientUnits="userSpaceOnUse">
               <stop offset="0%" stop-color="#e9d5ff"/>
-              <stop offset="48%" stop-color="#a855f7"/>
+              <stop offset="52%" stop-color="#a855f7"/>
               <stop offset="100%" stop-color="#6b21a8"/>
             </linearGradient>
           </defs>
-          <!-- Emblema billete / dinero VIP -->
-          <rect x="2" y="6" width="46" height="44" rx="13" fill="rgba(147,51,234,0.18)" stroke="url(#vipMoneyGrad)" stroke-width="2"/>
-          <rect x="10" y="17" width="30" height="22" rx="4" stroke="#e9d5ff" stroke-width="1.6"/>
-          <circle cx="25" cy="28" r="5" fill="rgba(192,132,252,0.28)" stroke="#c084fc" stroke-width="1.4"/>
-          <text x="25" y="31.5" text-anchor="middle" fill="#ffffff" font-family="JetBrains Mono, monospace" font-weight="700" font-size="9.5">$</text>
-          <path d="M16 13L25 8.5L34 13" stroke="#d8b4fe" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-          <!-- Wordmark -->
-          <text x="58" y="37" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="26" letter-spacing="-0.03em">
-            CREDE<tspan fill="url(#vipMoneyGrad)">VIP</tspan>
+          <polygon points="25,4 46,16 46,38 25,50 4,38 4,16" fill="rgba(147,51,234,0.16)" stroke="url(#vipVaultGrad)" stroke-width="2"/>
+          <polygon points="25,13 37,27 25,41 13,27" stroke="#f3e8ff" stroke-width="1.7" fill="rgba(192,132,252,0.18)"/>
+          <circle cx="25" cy="27" r="3.2" fill="#ffffff"/>
+          <text x="58" y="36" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="25.5" letter-spacing="-0.03em">
+            CREDE<tspan fill="url(#vipVaultGrad)">VIP</tspan>
           </text>
         </svg>
       </div>
@@ -531,31 +573,35 @@
       <div class="topbar-right">
         <div class="workday-box">
           <label for="workDateInput">Jornada</label>
-          <input type="date" id="workDateInput" class="input" style="height:32px; padding:0 8px; font-family:'JetBrains Mono',monospace; font-size:12px;">
+          <input type="date" id="workDateInput" class="input" style="height:31px; padding:0 8px; font-family:'JetBrains Mono',monospace; font-size:12px;">
         </div>
         <button type="button" class="btn-primary" id="openLeadModalBtn">
-          <span>＋</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+            <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+          </svg>
           <span>Nuevo Lead</span>
         </button>
       </div>
-    </header>
+    </div>
+  </header>
 
+  <div class="app-shell">
     <section class="stats-grid">
       <div class="stat-card">
-        <div class="stat-label">Leads Jornada</div>
-        <div class="stat-value" id="statLeads">0</div>
+        <span class="stat-label">Leads Jornada</span>
+        <span class="stat-value" id="statLeads">0</span>
       </div>
       <div class="stat-card">
-        <div class="stat-label">Créditos Habilitados</div>
-        <div class="stat-value purple" id="statEnabled">0</div>
+        <span class="stat-label">Créditos Hab.</span>
+        <span class="stat-value purple" id="statEnabled">0</span>
       </div>
       <div class="stat-card">
-        <div class="stat-label">Capital Prestado</div>
-        <div class="stat-value" id="statCapital">$0</div>
+        <span class="stat-label">Capital Prestado</span>
+        <span class="stat-value" id="statCapital">$0</span>
       </div>
       <div class="stat-card">
-        <div class="stat-label">Ganancia Proyectada</div>
-        <div class="stat-value ok" id="statProfit">$0</div>
+        <span class="stat-label">Ganancia Proy.</span>
+        <span class="stat-value ok" id="statProfit">$0</span>
       </div>
     </section>
 
@@ -566,11 +612,12 @@
           <div class="panel-sub" id="activeDayHint">Jornada activa: —</div>
         </div>
         <div class="toolbar-controls">
-          <input type="search" id="searchInput" class="input" placeholder="Buscar nombre, DNI o alias..." style="height:36px; width:220px; font-size:12px;">
+          <input type="search" id="searchInput" class="input" placeholder="Buscar nombre, DNI o alias..." style="height:35px; width:215px; font-size:12px;">
           <div class="filter-pills">
             <button type="button" class="pill-btn active" data-filter="all">Todos</button>
             <button type="button" class="pill-btn" data-filter="lead">Solo Lead</button>
-            <button type="button" class="pill-btn" data-filter="enabled">Habilitados</button>
+            <button type="button" class="pill-btn" data-filter="pending">Por Cobrar</button>
+            <button type="button" class="pill-btn" data-filter="paid">Pagados</button>
           </div>
         </div>
       </div>
@@ -585,11 +632,12 @@
               <th>Alias</th>
               <th>Estado</th>
               <th>Crédito / Ganancia</th>
+              <th>Registro / Hora</th>
               <th style="text-align:right;">Acciones</th>
             </tr>
           </thead>
           <tbody id="tableBody">
-            <tr><td colspan="7" class="empty-box">Cargando registros de Credevip...</td></tr>
+            <tr><td colspan="8" class="empty-box">Cargando registros de Credevip...</td></tr>
           </tbody>
         </table>
       </div>
@@ -606,7 +654,9 @@
           <div class="panel-title">Registrar Lead VIP</div>
           <div class="panel-sub" id="modalDayLabel">Jornada: —</div>
         </div>
-        <button type="button" class="btn-icon" id="closeLeadModal">✕</button>
+        <button type="button" class="btn-icon" id="closeLeadModal" aria-label="Cerrar">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
       </div>
 
       <form id="leadForm">
@@ -616,12 +666,12 @@
             <input type="text" id="nombreApellido" class="input" placeholder="Ej: Lucía Gómez" required>
           </div>
           <div class="field">
-            <label for="whatsapp">WhatsApp *</label>
-            <input type="tel" id="whatsapp" class="input" placeholder="Ej: 2645123456" required>
+            <label for="whatsapp">WhatsApp (solo números) *</label>
+            <input type="tel" id="whatsapp" class="input" inputmode="numeric" placeholder="Ej: 2645123456" required>
           </div>
           <div class="field">
-            <label for="dni">DNI *</label>
-            <input type="text" id="dni" class="input" placeholder="Ej: 38123456" required>
+            <label for="dni">DNI (solo números) *</label>
+            <input type="text" id="dni" class="input" inputmode="numeric" placeholder="Ej: 38123456" required>
           </div>
           <div class="field">
             <label for="alias">ALIAS</label>
@@ -649,7 +699,9 @@
           <div class="panel-title">Habilitar Crédito VIP</div>
           <div class="panel-sub" id="loanClientLabel">Cliente</div>
         </div>
-        <button type="button" class="btn-icon" id="closeLoanModal">✕</button>
+        <button type="button" class="btn-icon" id="closeLoanModal" aria-label="Cerrar">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
       </div>
 
       <form id="loanForm">
@@ -662,6 +714,14 @@
             <label for="loanDevolucion">Devolución total ($) *</label>
             <input type="number" id="loanDevolucion" class="input" min="1" step="0.01" placeholder="135000" required>
           </div>
+        </div>
+
+        <div class="check-row">
+          <label for="loanPagado">
+            <input type="checkbox" id="loanPagado">
+            <span>Marcar crédito como ya pagado</span>
+          </label>
+          <span class="mono" id="loanPaidStamp" style="color:var(--ok);"></span>
         </div>
 
         <div class="calc-preview">
@@ -677,7 +737,7 @@
 
         <div class="modal-actions">
           <button type="button" class="pill-btn" id="cancelLoanBtn">Cancelar</button>
-          <button type="submit" class="btn-primary" id="confirmLoanBtn">Habilitar Crédito</button>
+          <button type="submit" class="btn-primary" id="confirmLoanBtn">Guardar Crédito</button>
         </div>
       </form>
     </div>
@@ -717,16 +777,59 @@
     let currentFilter = 'all';
     let selectedLeadId = null;
 
+    // SVG Icons
+    const ICON_COPY = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`;
+    const ICON_CARD = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>`;
+    const ICON_WSP = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>`;
+    const ICON_CHECK = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><polyline points="20 6 9 17 4 12"/></svg>`;
+    const ICON_TRASH = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>`;
+
     const toastEl = document.getElementById('toast');
     const showToast = (msg) => {
       toastEl.textContent = msg;
       toastEl.classList.add('show');
       clearTimeout(showToast._t);
-      showToast._t = setTimeout(() => toastEl.classList.remove('show'), 2800);
+      showToast._t = setTimeout(() => toastEl.classList.remove('show'), 2500);
     };
 
     const fmtMoney = (n) =>
       '$' + (Number(n) || 0).toLocaleString('es-AR', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+
+    const fmtDateTime = (iso) => {
+      if (!iso) return '—';
+      const d = new Date(iso);
+      if (Number.isNaN(d.getTime())) return '—';
+      return d.toLocaleString('es-AR', {
+        day: '2-digit', month: '2-digit', year: 'numeric',
+        hour: '2-digit', minute: '2-digit', second: '2-digit'
+      });
+    };
+
+    // Solo números para DNI y WhatsApp
+    const bindDigitsOnly = (id) => {
+      const el = document.getElementById(id);
+      const sanitize = () => {
+        const clean = el.value.replace(/\D+/g, '');
+        if (el.value !== clean) el.value = clean;
+      };
+      el.addEventListener('input', sanitize);
+      el.addEventListener('paste', () => requestAnimationFrame(sanitize));
+    };
+    bindDigitsOnly('dni');
+    bindDigitsOnly('whatsapp');
+
+    window.copyField = async (val, label) => {
+      if (!val || val === '-') {
+        showToast(`Sin ${label} para copiar`);
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(String(val));
+        showToast(`${label} copiado`);
+      } catch {
+        showToast('No se pudo copiar');
+      }
+    };
 
     const syncDateLabels = () => {
       const pretty = workDateInput.value.split('-').reverse().join('/');
@@ -753,15 +856,17 @@
       const btn = document.getElementById('saveLeadBtn');
       btn.disabled = true;
 
+      const nowIso = new Date().toISOString();
       const payload = {
         fechaTrabajo: workDateInput.value,
         nombreApellido: document.getElementById('nombreApellido').value.trim(),
-        whatsapp: document.getElementById('whatsapp').value.trim(),
-        dni: document.getElementById('dni').value.trim(),
+        whatsapp: document.getElementById('whatsapp').value.replace(/\D+/g, ''),
+        dni: document.getElementById('dni').value.replace(/\D+/g, ''),
         alias: document.getElementById('alias').value.trim() || '-',
         trabajo: document.getElementById('trabajo').value.trim() || '-',
         creditoHabilitado: false,
         credito: null,
+        creadoIso: nowIso,
         creadoEn: serverTimestamp()
       };
 
@@ -769,7 +874,7 @@
         await addDoc(credevipCol, payload);
         e.target.reset();
         closeLead();
-        showToast('Lead guardado en Credevip');
+        showToast('Lead guardado con fecha y hora');
       } catch (err) {
         console.error(err);
         showToast('Error al guardar el lead');
@@ -794,6 +899,7 @@
     const loanModal = document.getElementById('loanModal');
     const loanMonto = document.getElementById('loanMonto');
     const loanDevolucion = document.getElementById('loanDevolucion');
+    const loanPagado = document.getElementById('loanPagado');
 
     const recalcLoan = () => {
       const monto = parseFloat(loanMonto.value) || 0;
@@ -821,6 +927,9 @@
       document.getElementById('loanClientLabel').textContent = `${item.nombreApellido} · DNI ${item.dni}`;
       loanMonto.value = item.credito?.monto ?? '';
       loanDevolucion.value = item.credito?.devolucion ?? '';
+      loanPagado.checked = Boolean(item.credito?.pagado);
+      document.getElementById('loanPaidStamp').textContent =
+        item.credito?.pagadoFecha ? fmtDateTime(item.credito.pagadoFecha) : '';
       recalcLoan();
       loanModal.classList.add('open');
     };
@@ -829,9 +938,16 @@
       e.preventDefault();
       if (!selectedLeadId) return;
 
+      const prev = allItems.find((x) => x.id === selectedLeadId);
       const monto = parseFloat(loanMonto.value) || 0;
       const devolucion = parseFloat(loanDevolucion.value) || 0;
       const ganancia = devolucion - monto;
+      const pagado = loanPagado.checked;
+      const nowIso = new Date().toISOString();
+
+      const pagadoFecha = pagado
+        ? (prev?.credito?.pagadoFecha || nowIso)
+        : null;
 
       try {
         const ref = doc(
@@ -845,15 +961,52 @@
         );
         await updateDoc(ref, {
           creditoHabilitado: true,
-          credito: { monto, devolucion, ganancia, habilitadoEn: new Date().toISOString() }
+          credito: {
+            monto,
+            devolucion,
+            ganancia,
+            pagado,
+            habilitadoEn: prev?.credito?.habilitadoEn || nowIso,
+            actualizadoEn: nowIso,
+            pagadoFecha
+          }
         });
-        showToast('Crédito habilitado');
+        showToast('Crédito actualizado');
         closeLoan();
       } catch (err) {
         console.error(err);
-        showToast('No se pudo habilitar el crédito');
+        showToast('No se pudo guardar el crédito');
       }
     });
+
+    window.togglePaidStatus = async (id) => {
+      const item = allItems.find((x) => x.id === id);
+      if (!item || !item.creditoHabilitado || !item.credito) {
+        showToast('Primero habilitá el crédito');
+        return;
+      }
+      const nextPaid = !item.credito.pagado;
+      const nowIso = new Date().toISOString();
+      try {
+        await updateDoc(doc(
+          db,
+          "carpetacout",
+          "configuracion_general",
+          "usuariosprestamistas",
+          prestamistaId,
+          "credevip",
+          id
+        ), {
+          'credito.pagado': nextPaid,
+          'credito.pagadoFecha': nextPaid ? nowIso : null,
+          'credito.actualizadoEn': nowIso
+        });
+        showToast(nextPaid ? 'Marcado como pagado' : 'Marcado como pendiente');
+      } catch (err) {
+        console.error(err);
+        showToast('Error al cambiar estado de pago');
+      }
+    };
 
     window.removeLead = async (id) => {
       try {
@@ -888,8 +1041,11 @@
       document.getElementById('statProfit').textContent = fmtMoney(profit);
 
       const filtered = dayItems.filter((x) => {
-        if (currentFilter === 'lead' && x.creditoHabilitado) return false;
-        if (currentFilter === 'enabled' && !x.creditoHabilitado) return false;
+        const isEnabled = Boolean(x.creditoHabilitado && x.credito);
+        const isPaid = Boolean(isEnabled && x.credito.pagado);
+        if (currentFilter === 'lead' && isEnabled) return false;
+        if (currentFilter === 'pending' && (!isEnabled || isPaid)) return false;
+        if (currentFilter === 'paid' && !isPaid) return false;
         if (!query) return true;
         return [x.nombreApellido, x.dni, x.alias, x.trabajo, x.whatsapp]
           .some((v) => String(v || '').toLowerCase().includes(query));
@@ -900,7 +1056,7 @@
 
       if (!filtered.length) {
         const msg = `No hay registros en Credevip para el ${day.split('-').reverse().join('/')}.`;
-        tbody.innerHTML = `<tr><td colspan="7" class="empty-box">${msg}</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="8" class="empty-box">${msg}</td></tr>`;
         mobile.innerHTML = `<div class="empty-box">${msg}</div>`;
         return;
       }
@@ -908,29 +1064,65 @@
       tbody.innerHTML = filtered.map((x) => {
         const cleanWsp = String(x.whatsapp || '').replace(/\D/g, '');
         const wspHref = cleanWsp ? `https://wa.me/${cleanWsp}` : '#';
-        const creditCell = x.creditoHabilitado && x.credito
+        const isEnabled = Boolean(x.creditoHabilitado && x.credito);
+        const isPaid = Boolean(isEnabled && x.credito.pagado);
+
+        const badge = !isEnabled
+          ? `<span class="badge lead">LEAD</span>`
+          : isPaid
+            ? `<span class="badge paid">PAGADO</span>`
+            : `<span class="badge pending">POR COBRAR</span>`;
+
+        const creditCell = isEnabled
           ? `<div class="credit-chip">
                <span>${fmtMoney(x.credito.monto)} → ${fmtMoney(x.credito.devolucion)}</span>
                <span class="gain">Ganancia: ${fmtMoney(x.credito.ganancia)}</span>
              </div>`
           : `<span class="mono" style="color:var(--text-muted);">Sin crédito</span>`;
 
+        const altaStr = fmtDateTime(x.creadoIso || x.creadoEn?.toDate?.()?.toISOString());
+        const habStr = isEnabled ? `Hab: ${fmtDateTime(x.credito.habilitadoEn)}` : '';
+        const paidStr = isPaid ? `Pago: ${fmtDateTime(x.credito.pagadoFecha)}` : '';
+
         return `
           <tr>
             <td>
               <div style="font-weight:700;">${x.nombreApellido}</div>
-              <div style="font-size:12px; color:var(--text-muted);">${x.trabajo || '-'}</div>
+              <div style="font-size:11.5px; color:var(--text-muted);">${x.trabajo || '-'}</div>
             </td>
-            <td class="mono">${x.dni}</td>
-            <td class="mono">${x.whatsapp}</td>
-            <td class="mono">${x.alias || '-'}</td>
-            <td><span class="badge ${x.creditoHabilitado ? 'enabled' : 'lead'}">${x.creditoHabilitado ? 'HABILITADO' : 'LEAD'}</span></td>
+            <td>
+              <div class="copy-cell">
+                <span>${x.dni || '-'}</span>
+                <button type="button" class="btn-copy" onclick="copyField('${x.dni}', 'DNI')" title="Copiar DNI">${ICON_COPY}</button>
+              </div>
+            </td>
+            <td>
+              <div class="copy-cell">
+                <span>${x.whatsapp || '-'}</span>
+                <button type="button" class="btn-copy" onclick="copyField('${x.whatsapp}', 'WhatsApp')" title="Copiar WhatsApp">${ICON_COPY}</button>
+              </div>
+            </td>
+            <td>
+              <div class="copy-cell">
+                <span>${x.alias || '-'}</span>
+                <button type="button" class="btn-copy" onclick="copyField('${x.alias}', 'Alias')" title="Copiar Alias">${ICON_COPY}</button>
+              </div>
+            </td>
+            <td>${badge}</td>
             <td>${creditCell}</td>
+            <td>
+              <div class="time-stack">
+                <span>Alta: ${altaStr}</span>
+                ${habStr ? `<span>${habStr}</span>` : ''}
+                ${paidStr ? `<span style="color:var(--ok);">${paidStr}</span>` : ''}
+              </div>
+            </td>
             <td style="text-align:right;">
               <div class="row-actions">
-                <button type="button" class="btn-loan" onclick="openLoanModal('${x.id}')">💵 ${x.creditoHabilitado ? 'Editar' : 'Prestar'}</button>
-                <a class="btn-icon" href="${wspHref}" target="_blank" rel="noopener" title="WhatsApp">💬</a>
-                <button type="button" class="btn-icon danger" onclick="removeLead('${x.id}')" title="Eliminar">🗑</button>
+                <button type="button" class="btn-loan" onclick="openLoanModal('${x.id}')">${ICON_CARD} ${isEnabled ? 'Editar' : 'Prestar'}</button>
+                ${isEnabled ? `<button type="button" class="btn-icon ok" onclick="togglePaidStatus('${x.id}')" title="Alternar pagado">${ICON_CHECK}</button>` : ''}
+                <a class="btn-icon" href="${wspHref}" target="_blank" rel="noopener" title="WhatsApp">${ICON_WSP}</a>
+                <button type="button" class="btn-icon danger" onclick="removeLead('${x.id}')" title="Eliminar">${ICON_TRASH}</button>
               </div>
             </td>
           </tr>
@@ -940,32 +1132,48 @@
       mobile.innerHTML = filtered.map((x) => {
         const cleanWsp = String(x.whatsapp || '').replace(/\D/g, '');
         const wspHref = cleanWsp ? `https://wa.me/${cleanWsp}` : '#';
-        const creditBlock = x.creditoHabilitado && x.credito
+        const isEnabled = Boolean(x.creditoHabilitado && x.credito);
+        const isPaid = Boolean(isEnabled && x.credito.pagado);
+
+        const badge = !isEnabled
+          ? `<span class="badge lead">LEAD</span>`
+          : isPaid
+            ? `<span class="badge paid">PAGADO</span>`
+            : `<span class="badge pending">POR COBRAR</span>`;
+
+        const creditBlock = isEnabled
           ? `<div class="credit-chip">
                <span>Monto: ${fmtMoney(x.credito.monto)} · Dev: ${fmtMoney(x.credito.devolucion)}</span>
                <span class="gain">Ganancia: ${fmtMoney(x.credito.ganancia)}</span>
              </div>`
           : '';
 
+        const altaStr = fmtDateTime(x.creadoIso || x.creadoEn?.toDate?.()?.toISOString());
+
         return `
           <article class="m-card">
             <div class="m-top">
               <div>
                 <div style="font-weight:800; font-size:14px;">${x.nombreApellido}</div>
-                <div style="font-size:12px; color:var(--text-muted);">${x.trabajo || '-'}</div>
+                <div style="font-size:11.5px; color:var(--text-muted);">${x.trabajo || '-'}</div>
               </div>
-              <span class="badge ${x.creditoHabilitado ? 'enabled' : 'lead'}">${x.creditoHabilitado ? 'HABILITADO' : 'LEAD'}</span>
+              ${badge}
             </div>
             <div class="m-meta">
-              <div>DNI: <strong>${x.dni}</strong></div>
-              <div>WSP: <strong>${x.whatsapp}</strong></div>
-              <div style="grid-column:1/-1;">ALIAS: <strong>${x.alias || '-'}</strong></div>
+              <div class="m-row"><span class="mono">DNI: <strong>${x.dni || '-'}</strong></span><button type="button" class="btn-copy" onclick="copyField('${x.dni}', 'DNI')">${ICON_COPY}</button></div>
+              <div class="m-row"><span class="mono">WSP: <strong>${x.whatsapp || '-'}</strong></span><button type="button" class="btn-copy" onclick="copyField('${x.whatsapp}', 'WhatsApp')">${ICON_COPY}</button></div>
+              <div class="m-row"><span class="mono">ALIAS: <strong>${x.alias || '-'}</strong></span><button type="button" class="btn-copy" onclick="copyField('${x.alias}', 'Alias')">${ICON_COPY}</button></div>
+              <div class="time-stack">
+                <span>Alta: ${altaStr}</span>
+                ${isPaid ? `<span style="color:var(--ok);">Pagado: ${fmtDateTime(x.credito.pagadoFecha)}</span>` : ''}
+              </div>
             </div>
             ${creditBlock}
             <div class="row-actions" style="justify-content:space-between;">
-              <button type="button" class="btn-loan" style="flex:1;" onclick="openLoanModal('${x.id}')">💵 ${x.creditoHabilitado ? 'Editar Crédito' : 'Brindar Préstamo'}</button>
-              <a class="btn-icon" href="${wspHref}" target="_blank" rel="noopener">💬</a>
-              <button type="button" class="btn-icon danger" onclick="removeLead('${x.id}')">🗑</button>
+              <button type="button" class="btn-loan" style="flex:1;" onclick="openLoanModal('${x.id}')">${ICON_CARD} ${isEnabled ? 'Editar Crédito' : 'Brindar Préstamo'}</button>
+              ${isEnabled ? `<button type="button" class="btn-icon ok" onclick="togglePaidStatus('${x.id}')">${ICON_CHECK}</button>` : ''}
+              <a class="btn-icon" href="${wspHref}" target="_blank" rel="noopener">${ICON_WSP}</a>
+              <button type="button" class="btn-icon danger" onclick="removeLead('${x.id}')">${ICON_TRASH}</button>
             </div>
           </article>
         `;
