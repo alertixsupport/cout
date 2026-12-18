@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>CREDEVIP | Gestión de Leads y Créditos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-black: #050507;
+      --bg-card: rgba(16, 16, 22, 0.9);
+      --bg-elevated: #14141c;
+      --border-gray: rgba(255, 255, 255, 0.1);
+      --border-purple: rgba(168, 85, 247, 0.42);
+      --purple-main: #9333ea;
+      --purple-bright: #c084fc;
+      --purple-glow: rgba(147, 51, 234, 0.35);
+      --text-white: #ffffff;
+      --text-silver: #cbd5e1;
+      --text-muted: #71717a;
+      --ok: #10b981;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    html, body {
+      min-height: 100vh;
+      background: var(--bg-black);
+      color: var(--text-white);
+      overflow-x: hidden;
+    }
+
+    #particlesCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 20px 16px 64px;
+    }
+
+    /* Topbar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      background: var(--bg-card);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border-gray);
+      border-radius: 18px;
+      padding: 14px 22px;
+      margin-bottom: 20px;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.65);
+    }
+
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-logo svg {
+      height: 40px;
+      width: auto;
+      filter: drop-shadow(0 0 16px var(--purple-glow));
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .workday-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-purple);
+      border-radius: 12px;
+      padding: 5px 10px;
+    }
+
+    .workday-box label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--purple-bright);
+    }
+
+    .input {
+      height: 42px;
+      background: #0a0a0e;
+      border: 1px solid var(--border-gray);
+      border-radius: 12px;
+      padding: 0 13px;
+      color: var(--text-white);
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .input:focus {
+      border-color: var(--purple-bright);
+      box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.16);
+    }
+
+    .btn-primary {
+      height: 42px;
+      padding: 0 18px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #7e22ce, #a855f7);
+      color: var(--text-white);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 10px 25px var(--purple-glow);
+      transition: transform 0.15s ease, filter 0.2s ease;
+    }
+
+    .btn-primary:hover { filter: brightness(1.08); transform: translateY(-1px); }
+    .btn-primary:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    /* Stats */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-gray);
+      border-radius: 16px;
+      padding: 15px 16px;
+      backdrop-filter: blur(12px);
+    }
+
+    .stat-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .stat-value {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-white);
+    }
+
+    .stat-value.purple { color: var(--purple-bright); }
+    .stat-value.ok { color: var(--ok); }
+
+    /* Panel Lista */
+    .panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-gray);
+      border-radius: 20px;
+      padding: 20px;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+    }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-gray);
+    }
+
+    .panel-title {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .panel-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .toolbar-controls {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .filter-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .pill-btn {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-gray);
+      color: var(--text-silver);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 8px 13px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .pill-btn.active {
+      background: rgba(147, 51, 234, 0.22);
+      border-color: var(--purple-bright);
+      color: var(--text-white);
+    }
+
+    /* Tabla profesional en PC */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border-radius: 14px;
+      border: 1px solid var(--border-gray);
+      background: #09090d;
+    }
+
+    table.vip-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 880px;
+      font-size: 13px;
+    }
+
+    table.vip-table th {
+      text-align: left;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.025);
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border-gray);
+    }
+
+    table.vip-table td {
+      padding: 13px 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      vertical-align: middle;
+    }
+
+    table.vip-table tr:last-child td { border-bottom: none; }
+    table.vip-table tbody tr:hover { background: rgba(147, 51, 234, 0.06); }
+
+    .mono { font-family: 'JetBrains Mono', monospace; font-size: 12px; }
+
+    .badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+      display: inline-block;
+    }
+
+    .badge.lead {
+      background: rgba(148, 163, 184, 0.14);
+      color: var(--text-silver);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+    }
+
+    .badge.enabled {
+      background: rgba(16, 185, 129, 0.15);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+
+    .credit-chip {
+      display: inline-flex;
+      flex-direction: column;
+      gap: 2px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      background: rgba(147, 51, 234, 0.11);
+      border: 1px solid var(--border-purple);
+      border-radius: 9px;
+      padding: 6px 9px;
+    }
+
+    .credit-chip .gain { color: var(--ok); font-weight: 700; }
+
+    .row-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-loan {
+      height: 34px;
+      padding: 0 11px;
+      border-radius: 9px;
+      border: 1px solid var(--border-purple);
+      background: rgba(147, 51, 234, 0.2);
+      color: var(--text-white);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+
+    .btn-loan:hover { background: var(--purple-main); }
+
+    .btn-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      border: 1px solid var(--border-gray);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-silver);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .btn-icon:hover { color: var(--text-white); border-color: var(--border-purple); }
+    .btn-icon.danger:hover {
+      color: #fca5a5;
+      border-color: rgba(239, 68, 68, 0.45);
+      background: rgba(239, 68, 68, 0.12);
+    }
+
+    /* Tarjetas móviles */
+    .mobile-cards { display: none; flex-direction: column; gap: 12px; }
+
+    .m-card {
+      background: #0b0b11;
+      border: 1px solid var(--border-gray);
+      border-radius: 15px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .m-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .m-meta {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--text-silver);
+      background: rgba(255,255,255,0.025);
+      padding: 10px;
+      border-radius: 10px;
+    }
+
+    .empty-box {
+      text-align: center;
+      padding: 40px 18px;
+      color: var(--text-muted);
+      border: 1px dashed var(--border-gray);
+      border-radius: 14px;
+      font-size: 13px;
+    }
+
+    /* Modales */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.84);
+      backdrop-filter: blur(10px);
+      z-index: 50;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      width: 100%;
+      max-width: 520px;
+      background: #101017;
+      border: 1px solid var(--border-purple);
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.85);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-gray);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { font-size: 12px; font-weight: 600; color: var(--text-silver); }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .calc-preview {
+      margin-top: 14px;
+      background: #07070b;
+      border: 1px solid var(--border-gray);
+      border-radius: 14px;
+      padding: 14px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .calc-item span { display: block; font-size: 11px; color: var(--text-muted); }
+    .calc-item strong { font-size: 16px; color: var(--text-white); }
+    .calc-item.profit strong { color: var(--ok); }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 90;
+      background: #14121d;
+      border: 1px solid var(--purple-bright);
+      color: var(--text-white);
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.7);
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.25s ease;
+      pointer-events: none;
+    }
+
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 900px) {
+      .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .table-wrap { display: none; }
+      .mobile-cards { display: flex; }
+    }
+
+    @media (max-width: 560px) {
+      .form-grid { grid-template-columns: 1fr; }
+      .topbar { padding: 12px 14px; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="particlesCanvas"></canvas>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand-logo" aria-label="Credevip">
+        <svg viewBox="0 0 265 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="vipMoneyGrad" x1="0" y1="0" x2="265" y2="56" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#e9d5ff"/>
+              <stop offset="48%" stop-color="#a855f7"/>
+              <stop offset="100%" stop-color="#6b21a8"/>
+            </linearGradient>
+          </defs>
+          <!-- Emblema billete / dinero VIP -->
+          <rect x="2" y="6" width="46" height="44" rx="13" fill="rgba(147,51,234,0.18)" stroke="url(#vipMoneyGrad)" stroke-width="2"/>
+          <rect x="10" y="17" width="30" height="22" rx="4" stroke="#e9d5ff" stroke-width="1.6"/>
+          <circle cx="25" cy="28" r="5" fill="rgba(192,132,252,0.28)" stroke="#c084fc" stroke-width="1.4"/>
+          <text x="25" y="31.5" text-anchor="middle" fill="#ffffff" font-family="JetBrains Mono, monospace" font-weight="700" font-size="9.5">$</text>
+          <path d="M16 13L25 8.5L34 13" stroke="#d8b4fe" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Wordmark -->
+          <text x="58" y="37" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="26" letter-spacing="-0.03em">
+            CREDE<tspan fill="url(#vipMoneyGrad)">VIP</tspan>
+          </text>
+        </svg>
+      </div>
+
+      <div class="topbar-right">
+        <div class="workday-box">
+          <label for="workDateInput">Jornada</label>
+          <input type="date" id="workDateInput" class="input" style="height:32px; padding:0 8px; font-family:'JetBrains Mono',monospace; font-size:12px;">
+        </div>
+        <button type="button" class="btn-primary" id="openLeadModalBtn">
+          <span>＋</span>
+          <span>Nuevo Lead</span>
+        </button>
+      </div>
+    </header>
+
+    <section class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">Leads Jornada</div>
+        <div class="stat-value" id="statLeads">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Créditos Habilitados</div>
+        <div class="stat-value purple" id="statEnabled">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Capital Prestado</div>
+        <div class="stat-value" id="statCapital">$0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Ganancia Proyectada</div>
+        <div class="stat-value ok" id="statProfit">$0</div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="toolbar">
+        <div>
+          <div class="panel-title">Cartera de Leads & Créditos</div>
+          <div class="panel-sub" id="activeDayHint">Jornada activa: —</div>
+        </div>
+        <div class="toolbar-controls">
+          <input type="search" id="searchInput" class="input" placeholder="Buscar nombre, DNI o alias..." style="height:36px; width:220px; font-size:12px;">
+          <div class="filter-pills">
+            <button type="button" class="pill-btn active" data-filter="all">Todos</button>
+            <button type="button" class="pill-btn" data-filter="lead">Solo Lead</button>
+            <button type="button" class="pill-btn" data-filter="enabled">Habilitados</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="vip-table">
+          <thead>
+            <tr>
+              <th>Cliente / Rubro</th>
+              <th>DNI</th>
+              <th>WhatsApp</th>
+              <th>Alias</th>
+              <th>Estado</th>
+              <th>Crédito / Ganancia</th>
+              <th style="text-align:right;">Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody">
+            <tr><td colspan="7" class="empty-box">Cargando registros de Credevip...</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="mobile-cards" id="mobileCards"></div>
+    </section>
+  </div>
+
+  <!-- Modal Nuevo Lead -->
+  <div class="modal-backdrop" id="leadModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <div class="panel-title">Registrar Lead VIP</div>
+          <div class="panel-sub" id="modalDayLabel">Jornada: —</div>
+        </div>
+        <button type="button" class="btn-icon" id="closeLeadModal">✕</button>
+      </div>
+
+      <form id="leadForm">
+        <div class="form-grid">
+          <div class="field full">
+            <label for="nombreApellido">Nombre y Apellido *</label>
+            <input type="text" id="nombreApellido" class="input" placeholder="Ej: Lucía Gómez" required>
+          </div>
+          <div class="field">
+            <label for="whatsapp">WhatsApp *</label>
+            <input type="tel" id="whatsapp" class="input" placeholder="Ej: 2645123456" required>
+          </div>
+          <div class="field">
+            <label for="dni">DNI *</label>
+            <input type="text" id="dni" class="input" placeholder="Ej: 38123456" required>
+          </div>
+          <div class="field">
+            <label for="alias">ALIAS</label>
+            <input type="text" id="alias" class="input" placeholder="Ej: lucia.vip.mp">
+          </div>
+          <div class="field">
+            <label for="trabajo">De qué trabaja</label>
+            <input type="text" id="trabajo" class="input" placeholder="Ej: Comercio, enfermería...">
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="pill-btn" id="cancelLeadBtn">Cancelar</button>
+          <button type="submit" class="btn-primary" id="saveLeadBtn">Guardar Lead</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Habilitar Crédito -->
+  <div class="modal-backdrop" id="loanModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <div class="panel-title">Habilitar Crédito VIP</div>
+          <div class="panel-sub" id="loanClientLabel">Cliente</div>
+        </div>
+        <button type="button" class="btn-icon" id="closeLoanModal">✕</button>
+      </div>
+
+      <form id="loanForm">
+        <div class="form-grid">
+          <div class="field">
+            <label for="loanMonto">Monto a prestar ($) *</label>
+            <input type="number" id="loanMonto" class="input" min="1" step="0.01" placeholder="100000" required>
+          </div>
+          <div class="field">
+            <label for="loanDevolucion">Devolución total ($) *</label>
+            <input type="number" id="loanDevolucion" class="input" min="1" step="0.01" placeholder="135000" required>
+          </div>
+        </div>
+
+        <div class="calc-preview">
+          <div class="calc-item">
+            <span>Ganancia detectada</span>
+            <strong id="calcGanancia">$0</strong>
+          </div>
+          <div class="calc-item profit">
+            <span>Retorno</span>
+            <strong id="calcPct">0%</strong>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="pill-btn" id="cancelLoanBtn">Cancelar</button>
+          <button type="submit" class="btn-primary" id="confirmLoanBtn">Habilitar Crédito</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script type="module">
+    import { db } from './app.js';
+    import {
+      collection,
+      addDoc,
+      doc,
+      updateDoc,
+      deleteDoc,
+      onSnapshot,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const prestamistaId = localStorage.getItem('cout_prestamista_id');
+    if (!prestamistaId) window.location.replace('loginprestamista.html');
+
+    const credevipCol = collection(
+      db,
+      "carpetacout",
+      "configuracion_general",
+      "usuariosprestamistas",
+      prestamistaId,
+      "credevip"
+    );
+
+    const todayISO = new Date().toISOString().split('T')[0];
+    const workDateInput = document.getElementById('workDateInput');
+    workDateInput.value = todayISO;
+
+    let allItems = [];
+    let currentFilter = 'all';
+    let selectedLeadId = null;
+
+    const toastEl = document.getElementById('toast');
+    const showToast = (msg) => {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => toastEl.classList.remove('show'), 2800);
+    };
+
+    const fmtMoney = (n) =>
+      '$' + (Number(n) || 0).toLocaleString('es-AR', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+
+    const syncDateLabels = () => {
+      const pretty = workDateInput.value.split('-').reverse().join('/');
+      document.getElementById('activeDayHint').textContent = `Jornada activa: ${pretty}`;
+      document.getElementById('modalDayLabel').textContent = `Guardando en jornada: ${pretty}`;
+      renderList();
+    };
+    workDateInput.addEventListener('change', syncDateLabels);
+    syncDateLabels();
+
+    // Modal Lead
+    const leadModal = document.getElementById('leadModal');
+    const closeLead = () => leadModal.classList.remove('open');
+    document.getElementById('openLeadModalBtn').addEventListener('click', () => {
+      syncDateLabels();
+      leadModal.classList.add('open');
+      document.getElementById('nombreApellido').focus();
+    });
+    document.getElementById('closeLeadModal').addEventListener('click', closeLead);
+    document.getElementById('cancelLeadBtn').addEventListener('click', closeLead);
+
+    document.getElementById('leadForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('saveLeadBtn');
+      btn.disabled = true;
+
+      const payload = {
+        fechaTrabajo: workDateInput.value,
+        nombreApellido: document.getElementById('nombreApellido').value.trim(),
+        whatsapp: document.getElementById('whatsapp').value.trim(),
+        dni: document.getElementById('dni').value.trim(),
+        alias: document.getElementById('alias').value.trim() || '-',
+        trabajo: document.getElementById('trabajo').value.trim() || '-',
+        creditoHabilitado: false,
+        credito: null,
+        creadoEn: serverTimestamp()
+      };
+
+      try {
+        await addDoc(credevipCol, payload);
+        e.target.reset();
+        closeLead();
+        showToast('Lead guardado en Credevip');
+      } catch (err) {
+        console.error(err);
+        showToast('Error al guardar el lead');
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    // Filtros
+    document.querySelectorAll('.pill-btn[data-filter]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.pill-btn[data-filter]').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentFilter = btn.dataset.filter;
+        renderList();
+      });
+    });
+
+    document.getElementById('searchInput').addEventListener('input', renderList);
+
+    // Modal Crédito
+    const loanModal = document.getElementById('loanModal');
+    const loanMonto = document.getElementById('loanMonto');
+    const loanDevolucion = document.getElementById('loanDevolucion');
+
+    const recalcLoan = () => {
+      const monto = parseFloat(loanMonto.value) || 0;
+      const dev = parseFloat(loanDevolucion.value) || 0;
+      const ganancia = dev - monto;
+      const pct = monto > 0 ? ((ganancia / monto) * 100).toFixed(1) : '0.0';
+      document.getElementById('calcGanancia').textContent = fmtMoney(ganancia);
+      document.getElementById('calcPct').textContent = `${pct}%`;
+    };
+
+    loanMonto.addEventListener('input', recalcLoan);
+    loanDevolucion.addEventListener('input', recalcLoan);
+
+    const closeLoan = () => {
+      loanModal.classList.remove('open');
+      selectedLeadId = null;
+    };
+    document.getElementById('closeLoanModal').addEventListener('click', closeLoan);
+    document.getElementById('cancelLoanBtn').addEventListener('click', closeLoan);
+
+    window.openLoanModal = (id) => {
+      const item = allItems.find((x) => x.id === id);
+      if (!item) return;
+      selectedLeadId = id;
+      document.getElementById('loanClientLabel').textContent = `${item.nombreApellido} · DNI ${item.dni}`;
+      loanMonto.value = item.credito?.monto ?? '';
+      loanDevolucion.value = item.credito?.devolucion ?? '';
+      recalcLoan();
+      loanModal.classList.add('open');
+    };
+
+    document.getElementById('loanForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!selectedLeadId) return;
+
+      const monto = parseFloat(loanMonto.value) || 0;
+      const devolucion = parseFloat(loanDevolucion.value) || 0;
+      const ganancia = devolucion - monto;
+
+      try {
+        const ref = doc(
+          db,
+          "carpetacout",
+          "configuracion_general",
+          "usuariosprestamistas",
+          prestamistaId,
+          "credevip",
+          selectedLeadId
+        );
+        await updateDoc(ref, {
+          creditoHabilitado: true,
+          credito: { monto, devolucion, ganancia, habilitadoEn: new Date().toISOString() }
+        });
+        showToast('Crédito habilitado');
+        closeLoan();
+      } catch (err) {
+        console.error(err);
+        showToast('No se pudo habilitar el crédito');
+      }
+    });
+
+    window.removeLead = async (id) => {
+      try {
+        await deleteDoc(doc(
+          db,
+          "carpetacout",
+          "configuracion_general",
+          "usuariosprestamistas",
+          prestamistaId,
+          "credevip",
+          id
+        ));
+        showToast('Registro eliminado');
+      } catch (err) {
+        console.error(err);
+        showToast('Error al eliminar');
+      }
+    };
+
+    function renderList() {
+      const day = workDateInput.value;
+      const query = document.getElementById('searchInput').value.trim().toLowerCase();
+
+      const dayItems = allItems.filter((x) => x.fechaTrabajo === day);
+      const enabledItems = dayItems.filter((x) => x.creditoHabilitado && x.credito);
+      const capital = enabledItems.reduce((acc, x) => acc + (Number(x.credito.monto) || 0), 0);
+      const profit = enabledItems.reduce((acc, x) => acc + (Number(x.credito.ganancia) || 0), 0);
+
+      document.getElementById('statLeads').textContent = dayItems.length;
+      document.getElementById('statEnabled').textContent = enabledItems.length;
+      document.getElementById('statCapital').textContent = fmtMoney(capital);
+      document.getElementById('statProfit').textContent = fmtMoney(profit);
+
+      const filtered = dayItems.filter((x) => {
+        if (currentFilter === 'lead' && x.creditoHabilitado) return false;
+        if (currentFilter === 'enabled' && !x.creditoHabilitado) return false;
+        if (!query) return true;
+        return [x.nombreApellido, x.dni, x.alias, x.trabajo, x.whatsapp]
+          .some((v) => String(v || '').toLowerCase().includes(query));
+      });
+
+      const tbody = document.getElementById('tableBody');
+      const mobile = document.getElementById('mobileCards');
+
+      if (!filtered.length) {
+        const msg = `No hay registros en Credevip para el ${day.split('-').reverse().join('/')}.`;
+        tbody.innerHTML = `<tr><td colspan="7" class="empty-box">${msg}</td></tr>`;
+        mobile.innerHTML = `<div class="empty-box">${msg}</div>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map((x) => {
+        const cleanWsp = String(x.whatsapp || '').replace(/\D/g, '');
+        const wspHref = cleanWsp ? `https://wa.me/${cleanWsp}` : '#';
+        const creditCell = x.creditoHabilitado && x.credito
+          ? `<div class="credit-chip">
+               <span>${fmtMoney(x.credito.monto)} → ${fmtMoney(x.credito.devolucion)}</span>
+               <span class="gain">Ganancia: ${fmtMoney(x.credito.ganancia)}</span>
+             </div>`
+          : `<span class="mono" style="color:var(--text-muted);">Sin crédito</span>`;
+
+        return `
+          <tr>
+            <td>
+              <div style="font-weight:700;">${x.nombreApellido}</div>
+              <div style="font-size:12px; color:var(--text-muted);">${x.trabajo || '-'}</div>
+            </td>
+            <td class="mono">${x.dni}</td>
+            <td class="mono">${x.whatsapp}</td>
+            <td class="mono">${x.alias || '-'}</td>
+            <td><span class="badge ${x.creditoHabilitado ? 'enabled' : 'lead'}">${x.creditoHabilitado ? 'HABILITADO' : 'LEAD'}</span></td>
+            <td>${creditCell}</td>
+            <td style="text-align:right;">
+              <div class="row-actions">
+                <button type="button" class="btn-loan" onclick="openLoanModal('${x.id}')">💵 ${x.creditoHabilitado ? 'Editar' : 'Prestar'}</button>
+                <a class="btn-icon" href="${wspHref}" target="_blank" rel="noopener" title="WhatsApp">💬</a>
+                <button type="button" class="btn-icon danger" onclick="removeLead('${x.id}')" title="Eliminar">🗑</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      mobile.innerHTML = filtered.map((x) => {
+        const cleanWsp = String(x.whatsapp || '').replace(/\D/g, '');
+        const wspHref = cleanWsp ? `https://wa.me/${cleanWsp}` : '#';
+        const creditBlock = x.creditoHabilitado && x.credito
+          ? `<div class="credit-chip">
+               <span>Monto: ${fmtMoney(x.credito.monto)} · Dev: ${fmtMoney(x.credito.devolucion)}</span>
+               <span class="gain">Ganancia: ${fmtMoney(x.credito.ganancia)}</span>
+             </div>`
+          : '';
+
+        return `
+          <article class="m-card">
+            <div class="m-top">
+              <div>
+                <div style="font-weight:800; font-size:14px;">${x.nombreApellido}</div>
+                <div style="font-size:12px; color:var(--text-muted);">${x.trabajo || '-'}</div>
+              </div>
+              <span class="badge ${x.creditoHabilitado ? 'enabled' : 'lead'}">${x.creditoHabilitado ? 'HABILITADO' : 'LEAD'}</span>
+            </div>
+            <div class="m-meta">
+              <div>DNI: <strong>${x.dni}</strong></div>
+              <div>WSP: <strong>${x.whatsapp}</strong></div>
+              <div style="grid-column:1/-1;">ALIAS: <strong>${x.alias || '-'}</strong></div>
+            </div>
+            ${creditBlock}
+            <div class="row-actions" style="justify-content:space-between;">
+              <button type="button" class="btn-loan" style="flex:1;" onclick="openLoanModal('${x.id}')">💵 ${x.creditoHabilitado ? 'Editar Crédito' : 'Brindar Préstamo'}</button>
+              <a class="btn-icon" href="${wspHref}" target="_blank" rel="noopener">💬</a>
+              <button type="button" class="btn-icon danger" onclick="removeLead('${x.id}')">🗑</button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    onSnapshot(credevipCol, (snap) => {
+      allItems = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+      renderList();
+    });
+
+    const canvas = document.getElementById('particlesCanvas');
+    const ctx = canvas.getContext('2d');
+    let dots = [];
+
+    const resizeCanvas = () => {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      dots = Array.from({ length: 48 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 1.8 + 0.6,
+        vx: (Math.random() - 0.5) * 0.35,
+        vy: (Math.random() - 0.5) * 0.35,
+        color: Math.random() > 0.65 ? 'rgba(192,132,252,0.45)' : 'rgba(203,213,225,0.22)'
+      }));
+    };
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+
+    (function animateDots() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (const d of dots) {
+        d.x += d.vx;
+        d.y += d.vy;
+        if (d.x < 0 || d.x > canvas.width) d.vx *= -1;
+        if (d.y < 0 || d.y > canvas.height) d.vy *= -1;
+        ctx.beginPath();
+        ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+        ctx.fillStyle = d.color;
+        ctx.fill();
+      }
+      requestAnimationFrame(animateDots);
+    })();
+  </script>
+</body>
+</html>
