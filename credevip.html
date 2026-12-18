@@ -23,6 +23,7 @@
       --text-muted: #71717a;
       --ok: #10b981;
       --warn: #f59e0b;
+      --err: #ef4444;
     }
 
     * {
@@ -54,38 +55,40 @@
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(8, 8, 12, 0.88);
+      background: rgba(8, 8, 12, 0.9);
       backdrop-filter: blur(18px);
       border-bottom: 1px solid var(--border-gray);
       box-shadow: 0 12px 35px rgba(0, 0, 0, 0.65);
     }
 
     .sticky-inner {
-      max-width: 1240px;
+      max-width: 1260px;
       margin: 0 auto;
       padding: 12px 16px;
-      display: flex;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
       align-items: center;
-      justify-content: space-between;
       gap: 12px;
-      flex-wrap: wrap;
     }
 
-    .brand-logo {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-    }
+    .header-spacer { min-width: 0; }
 
-    .brand-logo svg {
-      height: 36px;
-      width: auto;
+    .brand-wordmark {
+      text-align: center;
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      background: linear-gradient(135deg, #f3e8ff 0%, #c084fc 52%, #7e22ce 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
       filter: drop-shadow(0 0 14px var(--purple-glow));
+      user-select: none;
     }
 
     .topbar-right {
       display: flex;
       align-items: center;
+      justify-content: flex-end;
       gap: 10px;
       flex-wrap: wrap;
     }
@@ -148,7 +151,7 @@
     .app-shell {
       position: relative;
       z-index: 1;
-      max-width: 1240px;
+      max-width: 1260px;
       margin: 0 auto;
       padding: 16px 16px 64px;
     }
@@ -219,28 +222,98 @@
     .toolbar-controls {
       display: flex;
       gap: 8px;
-      flex-wrap: wrap;
+      align-items: center;
+      position: relative;
+    }
+
+    /* Buscador con lupita */
+    .search-box {
+      position: relative;
+      display: inline-flex;
       align-items: center;
     }
 
-    .filter-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+    .search-box svg {
+      position: absolute;
+      left: 11px;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
 
-    .pill-btn {
-      background: rgba(255, 255, 255, 0.04);
+    .search-input {
+      height: 36px;
+      width: 235px;
+      padding: 0 12px 0 34px;
+      font-size: 12px;
+    }
+
+    /* Botón filtro + dropdown */
+    .filter-wrap { position: relative; }
+
+    .btn-filter {
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 10px;
       border: 1px solid var(--border-gray);
+      background: rgba(255, 255, 255, 0.04);
       color: var(--text-silver);
       font-size: 12px;
       font-weight: 600;
-      padding: 7px 12px;
-      border-radius: 10px;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
       transition: all 0.2s;
     }
 
-    .pill-btn.active {
-      background: rgba(147, 51, 234, 0.22);
-      border-color: var(--purple-bright);
+    .btn-filter:hover, .btn-filter.active {
       color: var(--text-white);
+      border-color: var(--purple-bright);
+      background: rgba(147, 51, 234, 0.18);
+    }
+
+    .filter-menu {
+      position: absolute;
+      top: calc(100% + 6px);
+      right: 0;
+      min-width: 185px;
+      background: #111118;
+      border: 1px solid var(--border-purple);
+      border-radius: 13px;
+      padding: 6px;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.8);
+      z-index: 35;
+      display: none;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .filter-menu.open { display: flex; }
+
+    .filter-option {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      color: var(--text-silver);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 9px 11px;
+      border-radius: 9px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .filter-option:hover {
+      background: rgba(147, 51, 234, 0.15);
+      color: var(--text-white);
+    }
+
+    .filter-option.selected {
+      background: rgba(147, 51, 234, 0.26);
+      color: var(--purple-bright);
     }
 
     /* Tabla */
@@ -255,7 +328,7 @@
     table.vip-table {
       width: 100%;
       border-collapse: collapse;
-      min-width: 980px;
+      min-width: 1040px;
       font-size: 12.5px;
     }
 
@@ -332,11 +405,21 @@
       border: 1px solid rgba(245, 158, 11, 0.35);
     }
 
-    .badge.paid {
+    .badge.client {
       background: rgba(16, 185, 129, 0.15);
       color: #6ee7b7;
       border: 1px solid rgba(16, 185, 129, 0.35);
     }
+
+    .cobro-tag {
+      margin-top: 4px;
+      font-size: 10.5px;
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--text-silver);
+    }
+
+    .cobro-tag.issue { color: #fca5a5; }
+    .cobro-tag.easy { color: #6ee7b7; }
 
     .credit-chip {
       display: inline-flex;
@@ -448,12 +531,14 @@
 
     .modal-card {
       width: 100%;
-      max-width: 520px;
+      max-width: 540px;
       background: #101017;
       border: 1px solid var(--border-purple);
       border-radius: 20px;
       padding: 22px;
       box-shadow: 0 28px 70px rgba(0, 0, 0, 0.85);
+      max-height: 92vh;
+      overflow-y: auto;
     }
 
     .modal-head {
@@ -475,6 +560,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
       background: #0a0a0f;
       border: 1px solid var(--border-gray);
       border-radius: 12px;
@@ -496,6 +583,32 @@
       accent-color: var(--ok);
       cursor: pointer;
     }
+
+    .cobro-section {
+      margin-top: 12px;
+      background: #0a0a0f;
+      border: 1px solid var(--border-gray);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .radio-group { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .radio-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border-gray);
+      background: #101017;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .radio-pill input { accent-color: var(--purple-bright); }
 
     .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; }
 
@@ -536,13 +649,17 @@
     .toast.show { opacity: 1; transform: translateY(0); }
 
     @media (max-width: 960px) {
+      .sticky-inner { grid-template-columns: 1fr; justify-items: center; }
+      .topbar-right { justify-content: center; }
       .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .table-wrap { display: none; }
       .mobile-cards { display: flex; }
     }
 
     @media (max-width: 560px) {
-      .form-grid { grid-template-columns: 1fr; }
+      .form-grid, .radio-group { grid-template-columns: 1fr; }
+      .search-input { width: 100%; }
+      .search-box { flex: 1; }
     }
   </style>
 </head>
@@ -551,25 +668,8 @@
 
   <header class="sticky-header">
     <div class="sticky-inner">
-      <div class="brand-logo" aria-label="Credevip">
-        <!-- Logo arquitectónico VIP sin ícono de billete -->
-        <svg viewBox="0 0 265 54" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="vipVaultGrad" x1="0" y1="0" x2="265" y2="54" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#e9d5ff"/>
-              <stop offset="52%" stop-color="#a855f7"/>
-              <stop offset="100%" stop-color="#6b21a8"/>
-            </linearGradient>
-          </defs>
-          <polygon points="25,4 46,16 46,38 25,50 4,38 4,16" fill="rgba(147,51,234,0.16)" stroke="url(#vipVaultGrad)" stroke-width="2"/>
-          <polygon points="25,13 37,27 25,41 13,27" stroke="#f3e8ff" stroke-width="1.7" fill="rgba(192,132,252,0.18)"/>
-          <circle cx="25" cy="27" r="3.2" fill="#ffffff"/>
-          <text x="58" y="36" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="25.5" letter-spacing="-0.03em">
-            CREDE<tspan fill="url(#vipVaultGrad)">VIP</tspan>
-          </text>
-        </svg>
-      </div>
-
+      <div class="header-spacer"></div>
+      <div class="brand-wordmark" aria-label="Credevip">CREDEVIP</div>
       <div class="topbar-right">
         <div class="workday-box">
           <label for="workDateInput">Jornada</label>
@@ -592,8 +692,8 @@
         <span class="stat-value" id="statLeads">0</span>
       </div>
       <div class="stat-card">
-        <span class="stat-label">Créditos Hab.</span>
-        <span class="stat-value purple" id="statEnabled">0</span>
+        <span class="stat-label">Clientes (Pagados)</span>
+        <span class="stat-value purple" id="statClients">0</span>
       </div>
       <div class="stat-card">
         <span class="stat-label">Capital Prestado</span>
@@ -608,16 +708,31 @@
     <section class="panel">
       <div class="toolbar">
         <div>
-          <div class="panel-title">Cartera de Leads & Créditos</div>
+          <div class="panel-title">Cartera de Leads & Clientes</div>
           <div class="panel-sub" id="activeDayHint">Jornada activa: —</div>
         </div>
         <div class="toolbar-controls">
-          <input type="search" id="searchInput" class="input" placeholder="Buscar nombre, DNI o alias..." style="height:35px; width:215px; font-size:12px;">
-          <div class="filter-pills">
-            <button type="button" class="pill-btn active" data-filter="all">Todos</button>
-            <button type="button" class="pill-btn" data-filter="lead">Solo Lead</button>
-            <button type="button" class="pill-btn" data-filter="pending">Por Cobrar</button>
-            <button type="button" class="pill-btn" data-filter="paid">Pagados</button>
+          <div class="search-box">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <input type="search" id="searchInput" class="input search-input" placeholder="Buscar nombre, DNI o alias...">
+          </div>
+
+          <div class="filter-wrap">
+            <button type="button" class="btn-filter active" id="filterBtn" aria-expanded="false">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/>
+              </svg>
+              <span id="filterLabel">Todos</span>
+            </button>
+
+            <div class="filter-menu" id="filterMenu" role="menu">
+              <button type="button" class="filter-option selected" data-filter="all">Todos</button>
+              <button type="button" class="filter-option" data-filter="lead">Solo lead</button>
+              <button type="button" class="filter-option" data-filter="pending">Por cobrar</button>
+              <button type="button" class="filter-option" data-filter="paid">Pagados</button>
+            </div>
           </div>
         </div>
       </div>
@@ -630,7 +745,7 @@
               <th>DNI</th>
               <th>WhatsApp</th>
               <th>Alias</th>
-              <th>Estado</th>
+              <th>Estado / Cobro</th>
               <th>Crédito / Ganancia</th>
               <th>Registro / Hora</th>
               <th style="text-align:right;">Acciones</th>
@@ -684,19 +799,19 @@
         </div>
 
         <div class="modal-actions">
-          <button type="button" class="pill-btn" id="cancelLeadBtn">Cancelar</button>
+          <button type="button" class="btn-filter" id="cancelLeadBtn">Cancelar</button>
           <button type="submit" class="btn-primary" id="saveLeadBtn">Guardar Lead</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- Modal Habilitar Crédito -->
+  <!-- Modal Habilitar Crédito / Cobro -->
   <div class="modal-backdrop" id="loanModal">
     <div class="modal-card">
       <div class="modal-head">
         <div>
-          <div class="panel-title">Habilitar Crédito VIP</div>
+          <div class="panel-title">Gestión de Crédito y Cobro</div>
           <div class="panel-sub" id="loanClientLabel">Cliente</div>
         </div>
         <button type="button" class="btn-icon" id="closeLoanModal" aria-label="Cerrar">
@@ -719,9 +834,29 @@
         <div class="check-row">
           <label for="loanPagado">
             <input type="checkbox" id="loanPagado">
-            <span>Marcar crédito como ya pagado</span>
+            <span>Ya pagó (pasa a ser Cliente)</span>
           </label>
           <span class="mono" id="loanPaidStamp" style="color:var(--ok);"></span>
+        </div>
+
+        <div class="cobro-section">
+          <div class="field">
+            <label>Experiencia de cobro</label>
+            <div class="radio-group">
+              <label class="radio-pill">
+                <input type="radio" name="cobroTipo" value="facil" checked>
+                <span>Fácil de cobrar</span>
+              </label>
+              <label class="radio-pill">
+                <input type="radio" name="cobroTipo" value="problemas">
+                <span>Presentó problemas</span>
+              </label>
+            </div>
+          </div>
+          <div class="field" id="problemaField">
+            <label for="problemaDetalle">Anotar problema / observación</label>
+            <input type="text" id="problemaDetalle" class="input" placeholder="Ej: Demoró 3 días, pidió fraccionar...">
+          </div>
         </div>
 
         <div class="calc-preview">
@@ -736,7 +871,7 @@
         </div>
 
         <div class="modal-actions">
-          <button type="button" class="pill-btn" id="cancelLoanBtn">Cancelar</button>
+          <button type="button" class="btn-filter" id="cancelLoanBtn">Cancelar</button>
           <button type="submit" class="btn-primary" id="confirmLoanBtn">Guardar Crédito</button>
         </div>
       </form>
@@ -777,7 +912,13 @@
     let currentFilter = 'all';
     let selectedLeadId = null;
 
-    // SVG Icons
+    const FILTER_LABELS = {
+      all: 'Todos',
+      lead: 'Solo lead',
+      pending: 'Por cobrar',
+      paid: 'Pagados'
+    };
+
     const ICON_COPY = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`;
     const ICON_CARD = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>`;
     const ICON_WSP = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>`;
@@ -805,7 +946,6 @@
       });
     };
 
-    // Solo números para DNI y WhatsApp
     const bindDigitsOnly = (id) => {
       const el = document.getElementById(id);
       const sanitize = () => {
@@ -830,6 +970,30 @@
         showToast('No se pudo copiar');
       }
     };
+
+    // Dropdown filtro
+    const filterBtn = document.getElementById('filterBtn');
+    const filterMenu = document.getElementById('filterMenu');
+    filterBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const open = filterMenu.classList.toggle('open');
+      filterBtn.setAttribute('aria-expanded', String(open));
+    });
+    document.addEventListener('click', () => {
+      filterMenu.classList.remove('open');
+      filterBtn.setAttribute('aria-expanded', 'false');
+    });
+
+    document.querySelectorAll('.filter-option').forEach((opt) => {
+      opt.addEventListener('click', () => {
+        currentFilter = opt.dataset.filter;
+        document.querySelectorAll('.filter-option').forEach((o) => o.classList.remove('selected'));
+        opt.classList.add('selected');
+        document.getElementById('filterLabel').textContent = FILTER_LABELS[currentFilter] || 'Todos';
+        filterMenu.classList.remove('open');
+        renderList();
+      });
+    });
 
     const syncDateLabels = () => {
       const pretty = workDateInput.value.split('-').reverse().join('/');
@@ -883,16 +1047,6 @@
       }
     });
 
-    // Filtros
-    document.querySelectorAll('.pill-btn[data-filter]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.pill-btn[data-filter]').forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
-        currentFilter = btn.dataset.filter;
-        renderList();
-      });
-    });
-
     document.getElementById('searchInput').addEventListener('input', renderList);
 
     // Modal Crédito
@@ -900,6 +1054,7 @@
     const loanMonto = document.getElementById('loanMonto');
     const loanDevolucion = document.getElementById('loanDevolucion');
     const loanPagado = document.getElementById('loanPagado');
+    const problemaDetalle = document.getElementById('problemaDetalle');
 
     const recalcLoan = () => {
       const monto = parseFloat(loanMonto.value) || 0;
@@ -928,6 +1083,11 @@
       loanMonto.value = item.credito?.monto ?? '';
       loanDevolucion.value = item.credito?.devolucion ?? '';
       loanPagado.checked = Boolean(item.credito?.pagado);
+      const tipo = item.credito?.cobroTipo || 'facil';
+      document.querySelectorAll('input[name="cobroTipo"]').forEach((r) => {
+        r.checked = r.value === tipo;
+      });
+      problemaDetalle.value = item.credito?.problemaDetalle || '';
       document.getElementById('loanPaidStamp').textContent =
         item.credito?.pagadoFecha ? fmtDateTime(item.credito.pagadoFecha) : '';
       recalcLoan();
@@ -943,11 +1103,11 @@
       const devolucion = parseFloat(loanDevolucion.value) || 0;
       const ganancia = devolucion - monto;
       const pagado = loanPagado.checked;
+      const cobroTipo = document.querySelector('input[name="cobroTipo"]:checked')?.value || 'facil';
+      const note = problemaDetalle.value.trim();
       const nowIso = new Date().toISOString();
 
-      const pagadoFecha = pagado
-        ? (prev?.credito?.pagadoFecha || nowIso)
-        : null;
+      const pagadoFecha = pagado ? (prev?.credito?.pagadoFecha || nowIso) : null;
 
       try {
         const ref = doc(
@@ -966,12 +1126,14 @@
             devolucion,
             ganancia,
             pagado,
+            cobroTipo,
+            problemaDetalle: note,
             habilitadoEn: prev?.credito?.habilitadoEn || nowIso,
             actualizadoEn: nowIso,
             pagadoFecha
           }
         });
-        showToast('Crédito actualizado');
+        showToast(pagado ? 'Guardado como Cliente' : 'Crédito actualizado');
         closeLoan();
       } catch (err) {
         console.error(err);
@@ -1001,7 +1163,7 @@
           'credito.pagadoFecha': nextPaid ? nowIso : null,
           'credito.actualizadoEn': nowIso
         });
-        showToast(nextPaid ? 'Marcado como pagado' : 'Marcado como pendiente');
+        showToast(nextPaid ? 'Marcado como Cliente (pagado)' : 'Marcado como Por cobrar');
       } catch (err) {
         console.error(err);
         showToast('Error al cambiar estado de pago');
@@ -1032,11 +1194,12 @@
 
       const dayItems = allItems.filter((x) => x.fechaTrabajo === day);
       const enabledItems = dayItems.filter((x) => x.creditoHabilitado && x.credito);
+      const paidClients = enabledItems.filter((x) => x.credito.pagado);
       const capital = enabledItems.reduce((acc, x) => acc + (Number(x.credito.monto) || 0), 0);
       const profit = enabledItems.reduce((acc, x) => acc + (Number(x.credito.ganancia) || 0), 0);
 
       document.getElementById('statLeads').textContent = dayItems.length;
-      document.getElementById('statEnabled').textContent = enabledItems.length;
+      document.getElementById('statClients').textContent = paidClients.length;
       document.getElementById('statCapital').textContent = fmtMoney(capital);
       document.getElementById('statProfit').textContent = fmtMoney(profit);
 
@@ -1047,7 +1210,7 @@
         if (currentFilter === 'pending' && (!isEnabled || isPaid)) return false;
         if (currentFilter === 'paid' && !isPaid) return false;
         if (!query) return true;
-        return [x.nombreApellido, x.dni, x.alias, x.trabajo, x.whatsapp]
+        return [x.nombreApellido, x.dni, x.alias, x.trabajo, x.whatsapp, x.credito?.problemaDetalle]
           .some((v) => String(v || '').toLowerCase().includes(query));
       });
 
@@ -1070,8 +1233,14 @@
         const badge = !isEnabled
           ? `<span class="badge lead">LEAD</span>`
           : isPaid
-            ? `<span class="badge paid">PAGADO</span>`
+            ? `<span class="badge client">CLIENTE</span>`
             : `<span class="badge pending">POR COBRAR</span>`;
+
+        const cobroHtml = isEnabled
+          ? x.credito.cobroTipo === 'problemas'
+            ? `<div class="cobro-tag issue">Con problemas${x.credito.problemaDetalle ? `: ${x.credito.problemaDetalle}` : ''}</div>`
+            : `<div class="cobro-tag easy">Fácil de cobrar${x.credito.problemaDetalle ? ` · ${x.credito.problemaDetalle}` : ''}</div>`
+          : '';
 
         const creditCell = isEnabled
           ? `<div class="credit-chip">
@@ -1082,7 +1251,7 @@
 
         const altaStr = fmtDateTime(x.creadoIso || x.creadoEn?.toDate?.()?.toISOString());
         const habStr = isEnabled ? `Hab: ${fmtDateTime(x.credito.habilitadoEn)}` : '';
-        const paidStr = isPaid ? `Pago: ${fmtDateTime(x.credito.pagadoFecha)}` : '';
+        const paidStr = isPaid ? `Cliente desde: ${fmtDateTime(x.credito.pagadoFecha)}` : '';
 
         return `
           <tr>
@@ -1108,7 +1277,7 @@
                 <button type="button" class="btn-copy" onclick="copyField('${x.alias}', 'Alias')" title="Copiar Alias">${ICON_COPY}</button>
               </div>
             </td>
-            <td>${badge}</td>
+            <td>${badge}${cobroHtml}</td>
             <td>${creditCell}</td>
             <td>
               <div class="time-stack">
@@ -1120,7 +1289,7 @@
             <td style="text-align:right;">
               <div class="row-actions">
                 <button type="button" class="btn-loan" onclick="openLoanModal('${x.id}')">${ICON_CARD} ${isEnabled ? 'Editar' : 'Prestar'}</button>
-                ${isEnabled ? `<button type="button" class="btn-icon ok" onclick="togglePaidStatus('${x.id}')" title="Alternar pagado">${ICON_CHECK}</button>` : ''}
+                ${isEnabled ? `<button type="button" class="btn-icon ok" onclick="togglePaidStatus('${x.id}')" title="Alternar Cliente / Por cobrar">${ICON_CHECK}</button>` : ''}
                 <a class="btn-icon" href="${wspHref}" target="_blank" rel="noopener" title="WhatsApp">${ICON_WSP}</a>
                 <button type="button" class="btn-icon danger" onclick="removeLead('${x.id}')" title="Eliminar">${ICON_TRASH}</button>
               </div>
@@ -1138,8 +1307,14 @@
         const badge = !isEnabled
           ? `<span class="badge lead">LEAD</span>`
           : isPaid
-            ? `<span class="badge paid">PAGADO</span>`
+            ? `<span class="badge client">CLIENTE</span>`
             : `<span class="badge pending">POR COBRAR</span>`;
+
+        const cobroHtml = isEnabled
+          ? x.credito.cobroTipo === 'problemas'
+            ? `<div class="cobro-tag issue">Con problemas${x.credito.problemaDetalle ? `: ${x.credito.problemaDetalle}` : ''}</div>`
+            : `<div class="cobro-tag easy">Fácil de cobrar${x.credito.problemaDetalle ? ` · ${x.credito.problemaDetalle}` : ''}</div>`
+          : '';
 
         const creditBlock = isEnabled
           ? `<div class="credit-chip">
@@ -1156,6 +1331,7 @@
               <div>
                 <div style="font-weight:800; font-size:14px;">${x.nombreApellido}</div>
                 <div style="font-size:11.5px; color:var(--text-muted);">${x.trabajo || '-'}</div>
+                ${cobroHtml}
               </div>
               ${badge}
             </div>
@@ -1165,7 +1341,7 @@
               <div class="m-row"><span class="mono">ALIAS: <strong>${x.alias || '-'}</strong></span><button type="button" class="btn-copy" onclick="copyField('${x.alias}', 'Alias')">${ICON_COPY}</button></div>
               <div class="time-stack">
                 <span>Alta: ${altaStr}</span>
-                ${isPaid ? `<span style="color:var(--ok);">Pagado: ${fmtDateTime(x.credito.pagadoFecha)}</span>` : ''}
+                ${isPaid ? `<span style="color:var(--ok);">Cliente desde: ${fmtDateTime(x.credito.pagadoFecha)}</span>` : ''}
               </div>
             </div>
             ${creditBlock}
