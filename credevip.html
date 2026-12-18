@@ -50,6 +50,32 @@
       pointer-events: none;
     }
 
+    /* Animaciones */
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes modalPop {
+      from { opacity: 0; transform: scale(0.96) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    @keyframes menuDrop {
+      from { opacity: 0; transform: translateY(-6px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes softPulseRed {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+      50% { box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.14); }
+    }
+
+    @keyframes expandSection {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
     /* Header fijo */
     .sticky-header {
       position: sticky;
@@ -83,7 +109,9 @@
       -webkit-text-fill-color: transparent;
       filter: drop-shadow(0 0 14px var(--purple-glow));
       user-select: none;
+      transition: transform 0.25s ease;
     }
+    .brand-wordmark:hover { transform: scale(1.03); }
 
     .topbar-right {
       display: flex;
@@ -101,6 +129,11 @@
       border: 1px solid var(--border-purple);
       border-radius: 11px;
       padding: 4px 10px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .workday-box:focus-within {
+      border-color: var(--purple-bright);
+      box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.16);
     }
 
     .workday-box label {
@@ -120,12 +153,13 @@
       color: var(--text-white);
       font-size: 13px;
       outline: none;
-      transition: border-color 0.2s, box-shadow 0.2s;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
     }
 
     .input:focus {
       border-color: var(--purple-bright);
       box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.16);
+      background: #0e0e15;
     }
 
     .btn-primary {
@@ -142,10 +176,11 @@
       align-items: center;
       gap: 7px;
       box-shadow: 0 8px 22px var(--purple-glow);
-      transition: transform 0.15s ease, filter 0.2s ease;
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), filter 0.2s ease;
     }
 
-    .btn-primary:hover { filter: brightness(1.08); transform: translateY(-1px); }
+    .btn-primary:hover { filter: brightness(1.08); transform: translateY(-1.5px); }
+    .btn-primary:active { transform: scale(0.97); }
     .btn-primary:disabled { opacity: 0.55; cursor: not-allowed; }
 
     .app-shell {
@@ -173,7 +208,9 @@
       align-items: baseline;
       justify-content: space-between;
       gap: 8px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
     }
+    .stat-card:hover { transform: translateY(-2px); border-color: rgba(192, 132, 252, 0.28); }
 
     .stat-label {
       font-size: 10.5px;
@@ -232,13 +269,14 @@
       display: inline-flex;
       align-items: center;
     }
-
     .search-box svg {
       position: absolute;
       left: 11px;
       color: var(--text-muted);
       pointer-events: none;
+      transition: color 0.2s ease;
     }
+    .search-box:focus-within svg { color: var(--purple-bright); }
 
     .search-input {
       height: 36px;
@@ -263,7 +301,7 @@
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      transition: all 0.2s;
+      transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .btn-filter:hover, .btn-filter.active {
@@ -271,6 +309,7 @@
       border-color: var(--purple-bright);
       background: rgba(147, 51, 234, 0.18);
     }
+    .btn-filter:active { transform: scale(0.96); }
 
     .filter-menu {
       position: absolute;
@@ -286,6 +325,7 @@
       display: none;
       flex-direction: column;
       gap: 2px;
+      animation: menuDrop 0.18s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .filter-menu.open { display: flex; }
@@ -301,14 +341,13 @@
       padding: 9px 11px;
       border-radius: 9px;
       cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+      transition: background 0.15s ease, color 0.15s ease, transform 0.15s ease;
     }
 
     .filter-option:hover {
       background: rgba(147, 51, 234, 0.15);
       color: var(--text-white);
+      transform: translateX(2px);
     }
 
     .filter-option.selected {
@@ -328,7 +367,7 @@
     table.vip-table {
       width: 100%;
       border-collapse: collapse;
-      min-width: 1040px;
+      min-width: 1020px;
       font-size: 12.5px;
     }
 
@@ -347,6 +386,11 @@
       padding: 12px 13px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.05);
       vertical-align: middle;
+    }
+
+    .row-anim {
+      animation: fadeSlideUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+      transition: background 0.18s ease;
     }
 
     table.vip-table tr:last-child td { border-bottom: none; }
@@ -374,23 +418,26 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      transition: all 0.18s;
+      transition: all 0.18s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .btn-copy:hover {
       color: var(--purple-bright);
       border-color: var(--border-purple);
       background: rgba(147, 51, 234, 0.14);
+      transform: scale(1.08);
     }
+    .btn-copy:active { transform: scale(0.9); }
 
     .badge {
       font-family: 'JetBrains Mono', monospace;
       font-size: 10px;
       font-weight: 700;
-      padding: 3px 8px;
+      padding: 3.5px 9px;
       border-radius: 999px;
       white-space: nowrap;
       display: inline-block;
+      transition: transform 0.2s ease;
     }
 
     .badge.lead {
@@ -405,21 +452,18 @@
       border: 1px solid rgba(245, 158, 11, 0.35);
     }
 
-    .badge.client {
-      background: rgba(16, 185, 129, 0.15);
+    .badge.client-ok {
+      background: rgba(16, 185, 129, 0.16);
       color: #6ee7b7;
-      border: 1px solid rgba(16, 185, 129, 0.35);
+      border: 1px solid rgba(16, 185, 129, 0.42);
     }
 
-    .cobro-tag {
-      margin-top: 4px;
-      font-size: 10.5px;
-      font-family: 'JetBrains Mono', monospace;
-      color: var(--text-silver);
+    .badge.problem {
+      background: rgba(239, 68, 68, 0.16);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.46);
+      animation: softPulseRed 2.6s ease-in-out infinite;
     }
-
-    .cobro-tag.issue { color: #fca5a5; }
-    .cobro-tag.easy { color: #6ee7b7; }
 
     .credit-chip {
       display: inline-flex;
@@ -459,11 +503,12 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      transition: all 0.2s;
+      transition: all 0.18s cubic-bezier(0.22, 1, 0.36, 1);
       white-space: nowrap;
     }
 
-    .btn-loan:hover { background: var(--purple-main); }
+    .btn-loan:hover { background: var(--purple-main); transform: translateY(-1px); }
+    .btn-loan:active { transform: scale(0.96); }
 
     .btn-icon {
       width: 32px;
@@ -477,10 +522,11 @@
       align-items: center;
       justify-content: center;
       text-decoration: none;
-      transition: all 0.2s;
+      transition: all 0.18s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .btn-icon:hover { color: var(--text-white); border-color: var(--border-purple); }
+    .btn-icon:hover { color: var(--text-white); border-color: var(--border-purple); transform: translateY(-1px); }
+    .btn-icon:active { transform: scale(0.93); }
     .btn-icon.ok:hover { color: #6ee7b7; border-color: rgba(16, 185, 129, 0.45); background: rgba(16, 185, 129, 0.14); }
     .btn-icon.danger:hover { color: #fca5a5; border-color: rgba(239, 68, 68, 0.45); background: rgba(239, 68, 68, 0.12); }
 
@@ -494,6 +540,7 @@
       display: flex;
       flex-direction: column;
       gap: 10px;
+      animation: fadeSlideUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
     .m-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
     .m-meta {
@@ -539,6 +586,7 @@
       box-shadow: 0 28px 70px rgba(0, 0, 0, 0.85);
       max-height: 92vh;
       overflow-y: auto;
+      animation: modalPop 0.24s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .modal-head {
@@ -590,10 +638,12 @@
       border: 1px solid var(--border-gray);
       border-radius: 12px;
       padding: 12px 14px;
-      display: flex;
+      display: none;
       flex-direction: column;
       gap: 10px;
+      animation: expandSection 0.22s ease;
     }
+    .cobro-section.visible { display: flex; }
 
     .radio-group { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .radio-pill {
@@ -607,6 +657,7 @@
       font-size: 12.5px;
       font-weight: 600;
       cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease;
     }
     .radio-pill input { accent-color: var(--purple-bright); }
 
@@ -643,7 +694,7 @@
       box-shadow: 0 14px 35px rgba(0, 0, 0, 0.7);
       opacity: 0;
       transform: translateY(10px);
-      transition: all 0.25s ease;
+      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
       pointer-events: none;
     }
     .toast.show { opacity: 1; transform: translateY(0); }
@@ -745,7 +796,7 @@
               <th>DNI</th>
               <th>WhatsApp</th>
               <th>Alias</th>
-              <th>Estado / Cobro</th>
+              <th>Estado</th>
               <th>Crédito / Ganancia</th>
               <th>Registro / Hora</th>
               <th style="text-align:right;">Acciones</th>
@@ -839,9 +890,9 @@
           <span class="mono" id="loanPaidStamp" style="color:var(--ok);"></span>
         </div>
 
-        <div class="cobro-section">
+        <div class="cobro-section" id="cobroSection">
           <div class="field">
-            <label>Experiencia de cobro</label>
+            <label>Experiencia de cobro al cliente</label>
             <div class="radio-group">
               <label class="radio-pill">
                 <input type="radio" name="cobroTipo" value="facil" checked>
@@ -853,9 +904,9 @@
               </label>
             </div>
           </div>
-          <div class="field" id="problemaField">
-            <label for="problemaDetalle">Anotar problema / observación</label>
-            <input type="text" id="problemaDetalle" class="input" placeholder="Ej: Demoró 3 días, pidió fraccionar...">
+          <div class="field">
+            <label for="problemaDetalle">Nota / causa del problema (visible solo al editar)</label>
+            <textarea id="problemaDetalle" class="input" rows="3" style="height:auto; padding:10px 12px; resize:vertical;" placeholder="Anotá aquí si hubo demoras, excusas o inconvenientes..."></textarea>
           </div>
         </div>
 
@@ -1054,7 +1105,16 @@
     const loanMonto = document.getElementById('loanMonto');
     const loanDevolucion = document.getElementById('loanDevolucion');
     const loanPagado = document.getElementById('loanPagado');
+    const cobroSection = document.getElementById('cobroSection');
     const problemaDetalle = document.getElementById('problemaDetalle');
+
+    const syncCobroSection = () => {
+      const item = allItems.find((x) => x.id === selectedLeadId);
+      const hadHistory = Boolean(item?.credito?.cobroTipo || item?.credito?.problemaDetalle);
+      cobroSection.classList.toggle('visible', loanPagado.checked || hadHistory);
+    };
+
+    loanPagado.addEventListener('change', syncCobroSection);
 
     const recalcLoan = () => {
       const monto = parseFloat(loanMonto.value) || 0;
@@ -1090,6 +1150,7 @@
       problemaDetalle.value = item.credito?.problemaDetalle || '';
       document.getElementById('loanPaidStamp').textContent =
         item.credito?.pagadoFecha ? fmtDateTime(item.credito.pagadoFecha) : '';
+      syncCobroSection();
       recalcLoan();
       loanModal.classList.add('open');
     };
@@ -1126,7 +1187,7 @@
             devolucion,
             ganancia,
             pagado,
-            cobroTipo,
+            cobroTipo: (pagado || prev?.credito?.cobroTipo) ? cobroTipo : null,
             problemaDetalle: note,
             habilitadoEn: prev?.credito?.habilitadoEn || nowIso,
             actualizadoEn: nowIso,
@@ -1160,6 +1221,7 @@
           id
         ), {
           'credito.pagado': nextPaid,
+          'credito.cobroTipo': item.credito.cobroTipo || 'facil',
           'credito.pagadoFecha': nextPaid ? nowIso : null,
           'credito.actualizadoEn': nowIso
         });
@@ -1188,6 +1250,15 @@
       }
     };
 
+    function getStatusBadge(isEnabled, isPaid, cobroTipo) {
+      if (!isEnabled) return `<span class="badge lead">LEAD</span>`;
+      if (cobroTipo === 'problemas') {
+        return `<span class="badge problem">${isPaid ? 'CLIENTE · PROBLEMAS' : 'CON PROBLEMAS'}</span>`;
+      }
+      if (isPaid) return `<span class="badge client-ok">CLIENTE</span>`;
+      return `<span class="badge pending">POR COBRAR</span>`;
+    }
+
     function renderList() {
       const day = workDateInput.value;
       const query = document.getElementById('searchInput').value.trim().toLowerCase();
@@ -1210,7 +1281,7 @@
         if (currentFilter === 'pending' && (!isEnabled || isPaid)) return false;
         if (currentFilter === 'paid' && !isPaid) return false;
         if (!query) return true;
-        return [x.nombreApellido, x.dni, x.alias, x.trabajo, x.whatsapp, x.credito?.problemaDetalle]
+        return [x.nombreApellido, x.dni, x.alias, x.trabajo, x.whatsapp]
           .some((v) => String(v || '').toLowerCase().includes(query));
       });
 
@@ -1224,23 +1295,14 @@
         return;
       }
 
-      tbody.innerHTML = filtered.map((x) => {
+      tbody.innerHTML = filtered.map((x, idx) => {
         const cleanWsp = String(x.whatsapp || '').replace(/\D/g, '');
         const wspHref = cleanWsp ? `https://wa.me/${cleanWsp}` : '#';
         const isEnabled = Boolean(x.creditoHabilitado && x.credito);
         const isPaid = Boolean(isEnabled && x.credito.pagado);
+        const cobroTipo = isEnabled ? x.credito.cobroTipo : null;
 
-        const badge = !isEnabled
-          ? `<span class="badge lead">LEAD</span>`
-          : isPaid
-            ? `<span class="badge client">CLIENTE</span>`
-            : `<span class="badge pending">POR COBRAR</span>`;
-
-        const cobroHtml = isEnabled
-          ? x.credito.cobroTipo === 'problemas'
-            ? `<div class="cobro-tag issue">Con problemas${x.credito.problemaDetalle ? `: ${x.credito.problemaDetalle}` : ''}</div>`
-            : `<div class="cobro-tag easy">Fácil de cobrar${x.credito.problemaDetalle ? ` · ${x.credito.problemaDetalle}` : ''}</div>`
-          : '';
+        const badge = getStatusBadge(isEnabled, isPaid, cobroTipo);
 
         const creditCell = isEnabled
           ? `<div class="credit-chip">
@@ -1254,7 +1316,7 @@
         const paidStr = isPaid ? `Cliente desde: ${fmtDateTime(x.credito.pagadoFecha)}` : '';
 
         return `
-          <tr>
+          <tr class="row-anim" style="animation-delay:${Math.min(idx * 30, 240)}ms">
             <td>
               <div style="font-weight:700;">${x.nombreApellido}</div>
               <div style="font-size:11.5px; color:var(--text-muted);">${x.trabajo || '-'}</div>
@@ -1277,7 +1339,7 @@
                 <button type="button" class="btn-copy" onclick="copyField('${x.alias}', 'Alias')" title="Copiar Alias">${ICON_COPY}</button>
               </div>
             </td>
-            <td>${badge}${cobroHtml}</td>
+            <td>${badge}</td>
             <td>${creditCell}</td>
             <td>
               <div class="time-stack">
@@ -1298,23 +1360,14 @@
         `;
       }).join('');
 
-      mobile.innerHTML = filtered.map((x) => {
+      mobile.innerHTML = filtered.map((x, idx) => {
         const cleanWsp = String(x.whatsapp || '').replace(/\D/g, '');
         const wspHref = cleanWsp ? `https://wa.me/${cleanWsp}` : '#';
         const isEnabled = Boolean(x.creditoHabilitado && x.credito);
         const isPaid = Boolean(isEnabled && x.credito.pagado);
+        const cobroTipo = isEnabled ? x.credito.cobroTipo : null;
 
-        const badge = !isEnabled
-          ? `<span class="badge lead">LEAD</span>`
-          : isPaid
-            ? `<span class="badge client">CLIENTE</span>`
-            : `<span class="badge pending">POR COBRAR</span>`;
-
-        const cobroHtml = isEnabled
-          ? x.credito.cobroTipo === 'problemas'
-            ? `<div class="cobro-tag issue">Con problemas${x.credito.problemaDetalle ? `: ${x.credito.problemaDetalle}` : ''}</div>`
-            : `<div class="cobro-tag easy">Fácil de cobrar${x.credito.problemaDetalle ? ` · ${x.credito.problemaDetalle}` : ''}</div>`
-          : '';
+        const badge = getStatusBadge(isEnabled, isPaid, cobroTipo);
 
         const creditBlock = isEnabled
           ? `<div class="credit-chip">
@@ -1326,12 +1379,11 @@
         const altaStr = fmtDateTime(x.creadoIso || x.creadoEn?.toDate?.()?.toISOString());
 
         return `
-          <article class="m-card">
+          <article class="m-card" style="animation-delay:${Math.min(idx * 35, 240)}ms">
             <div class="m-top">
               <div>
                 <div style="font-weight:800; font-size:14px;">${x.nombreApellido}</div>
                 <div style="font-size:11.5px; color:var(--text-muted);">${x.trabajo || '-'}</div>
-                ${cobroHtml}
               </div>
               ${badge}
             </div>
